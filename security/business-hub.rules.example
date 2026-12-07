@@ -1,0 +1,5 @@
+// Add inside existing /databases/{database}/documents match.
+// Confirm no broader wildcard allows unauthorized access.
+match /contractors/{uid}/businessHub/{document} {
+  allow read, write: if request.auth != null && request.auth.uid == uid;
+}
