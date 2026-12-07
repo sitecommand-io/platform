@@ -1,0 +1,12 @@
+// Merge within existing /databases/{database}/documents match.
+// Do not allow broad recursive wildcard access to these collections.
+match /sitecommandEntitlements/{uid} {
+  allow get: if request.auth != null && (request.auth.uid == uid || request.auth.token.sitecommandAdmin == true);
+  allow list: if request.auth != null && request.auth.token.sitecommandAdmin == true;
+  allow create, update: if request.auth != null && request.auth.token.sitecommandAdmin == true;
+  allow delete: if false;
+}
+match /sitecommandEntitlementAudit/{id} {
+  allow read, create: if request.auth != null && request.auth.token.sitecommandAdmin == true;
+  allow update, delete: if false;
+}
