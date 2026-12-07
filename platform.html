@@ -185,7 +185,7 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
 <link rel="stylesheet" href="sitecommand-3d.css?v=20261119" />
 <link rel="stylesheet" href="sitecommand-navy.css?v=3"><script defer src="sitecommand-workspace.js?v=5"></script>
 <link rel="stylesheet" href="sitecommand-finance.css?v=4"><script defer src="sitecommand-finance.js?v=18"></script><script defer src="sitecommand-receipts.js?v=2"></script>
-<link rel="manifest" href="/sitecommand.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="SiteCommand"><link rel="apple-touch-icon" href="/sitecommand-icon.svg"></head>
+<link rel="manifest" href="/sitecommand.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="SiteCommand"><link rel="apple-touch-icon" href="/sitecommand-icon.svg"><link rel="stylesheet" href="business-onboarding.css?v=1"></head>
 <body>
 
 
@@ -212,30 +212,7 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
     </div>
     <!-- SIGNUP -->
     <div id="signupForm" style="display:none">
-      <div class="fg"><label>Company Name *</label><input id="sigCo" placeholder="Smith Roofing LLC"/></div>
-      <div class="fg"><label>Your Name *</label><input id="sigName" placeholder="John Smith"/></div>
-      <div class="fg"><label>Email *</label><input type="email" id="sigEmail" placeholder="john@smithroofing.com"/></div>
-      <div class="fg"><label>Phone *</label><input type="tel" id="sigPhone" placeholder="(302) 000-0000"/></div>
-      <div class="fg"><label>State *</label>
-        <select id="sigState">
-          <option value="">Select state</option>
-          <option value="DE">Delaware</option><option value="PA">Pennsylvania</option>
-          <option value="MD">Maryland</option><option value="NJ">New Jersey</option>
-          <option value="NY">New York</option><option value="VA">Virginia</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-      <div class="fg"><label>Plan</label>
-        <select id="sigPlan">
-          <option value="starter">Starter — $97/month</option>
-          <option value="professional" selected>Professional — $197/month</option>
-          <option value="elite">Elite — $297/month</option>
-        </select>
-      </div>
-      <div class="fg"><label>Password *</label><input type="password" id="sigPass" placeholder="Min 8 characters"/></div>
-      <button class="auth-btn" id="signupBtn" onclick="doSignup()">Start 14-Day Free Trial →</button>
-      <div class="auth-err" id="signupErr"></div>
-      <p style="font-size:.74rem;color:var(--mid);text-align:center;margin-top:.75rem">No credit card required · Cancel anytime</p>
+      <div class="sc-business-summary"><h3>Choose your business type first</h3><p>Start with our personalized onboarding.</p><a href="signup.html" class="auth-btn" style="display:block;text-align:center;text-decoration:none">Continue to business setup →</a></div>
     </div>
   </div>
 </div>
@@ -280,6 +257,14 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
         <p id="welcomeSub">Your SiteCommand dashboard</p>
       </div>
 
+      <section class="sc-business-summary" id="sc-business-home" aria-live="polite">
+        <div class="sc-business-stage">Your business workspace</div>
+        <h3 id="sc-business-title">Loading business profile…</h3>
+        <p id="sc-business-description"></p><p id="sc-business-template"></p>
+        <div class="sc-business-actions"><button type="button" class="primary" onclick="showSection('settings',null);document.getElementById('sc-business-settings').scrollIntoView()">Manage business type</button><a href="ai-assistant.html">Open AI workspace</a><a href="marketing.html">Marketing tools</a></div>
+        <h3 style="margin-top:16px">Getting started</h3><ul id="sc-business-checklist"></ul>
+        <h3>Recommended next steps</h3><ul id="sc-business-recommendations"></ul><p id="sc-business-limits"></p>
+      </section>
       <!-- Business performance overview (user-entered figures only) -->
 <div class="sc-finance-kpis" aria-label="Business finance summary">
 <div class="sc-finance-kpi"><span>Total Revenue</span><strong id="sc-revenue">$0</strong><small>Recorded income</small></div>
@@ -288,7 +273,7 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
 <div class="sc-finance-kpi"><span>Outstanding Payments</span><strong id="sc-outstanding">$0</strong><small>Unpaid invoices entered</small></div>
 </div>
 <div class="sc-finance-grid">
-<div class="sc-finance-panel"><h3>Your business at a glance</h3><p>Track income, expenses, outstanding invoices and profitability in one place. Your existing leads, projects, and team statistics appear below.</p><button class="sc-finance-action" id="sc-finance-open" type="button">Open Finances →</button></div>
+<div class="sc-finance-panel"><h3>Your business at a glance</h3><p>Track income, expenses, outstanding invoices and profitability in one place. Use this summary to review your recorded business activity.</p><button class="sc-finance-action" id="sc-finance-open" type="button">Open Finances →</button></div>
 <div class="sc-finance-panel"><h3>Financial data status</h3><p id="sc-fin-count">0 recorded transactions</p><p class="sc-finance-note">Figures reflect only transactions you add or import. No bank, accounting, or billing account is connected. Data is stored in this browser for the signed-in account, not synced across devices.</p></div>
 </div>
 <!-- Phone number setup banner -->
@@ -301,7 +286,7 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
         <button class="buy-phone-btn" id="buyPhoneBtn" onclick="buyPhoneNumber()">Get My Number →</button>
       </div>
 
-      <div class="stat-row">
+      <div class="stat-row" data-sc-construction>
         <div class="stat-mini"><div class="sm-label">Total Leads</div><div class="sm-value" id="stLeads">0</div></div>
         <div class="stat-mini"><div class="sm-label">Active Projects</div><div class="sm-value" id="stProjects">0</div></div>
         <div class="stat-mini"><div class="sm-label">Crew On Site</div><div class="sm-value" id="stCrew">0</div></div>
@@ -344,23 +329,23 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
       </div>
     </div>
     <div class="dash-grid">
-        <div class="dash-card" onclick="openExternal('website')">
+        <div class="dash-card" id="sc-website-card" onclick="openExternal('website')">
           <div class="dc-icon">🌐</div>
           <div class="dc-title">Your Website</div>
-          <div class="dc-desc">Your live public website at your SiteCommand domain. Share it with clients now.</div>
-          <div style="display:flex;gap:.5rem;margin-top:.65rem">
+          <div class="dc-desc" id="sc-website-description">Your live public website at your SiteCommand domain. Share it with clients now.</div>
+          <div id="sc-website-actions" style="display:flex;gap:.5rem;margin-top:.65rem">
             <span onclick="event.stopPropagation();openExternal('website')" style="font-size:.78rem;font-weight:600;color:var(--accent);cursor:pointer">View Live →</span>
             <span style="color:var(--border)">|</span>
             <span onclick="event.stopPropagation();openExternal('editor')" style="font-size:.78rem;font-weight:600;color:var(--accent);cursor:pointer">✏️ Edit Site</span>
           </div>
         </div>
-        <div class="dash-card" onclick="openExternal('portal')">
+        <div class="dash-card" data-sc-construction onclick="openExternal('portal')">
           <div class="dc-icon">🏗️</div>
           <div class="dc-title">Client Portal</div>
           <div class="dc-desc">Your clients sign in here to see project progress, photos, expenses, and updates.</div>
           <div class="dc-arrow">Open Client Portal →</div>
         </div>
-        <div class="dash-card" onclick="openExternal('crew')">
+        <div class="dash-card" data-sc-construction onclick="openExternal('crew')">
           <div class="dc-icon">👷</div>
           <div class="dc-title">Crew App</div>
           <div class="dc-desc">GPS clock-in/out, task assignments, and daily photo reports for your crew.</div>
@@ -372,7 +357,7 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
           <div class="dc-desc">Connect Gmail or Outlook. AI reads every email, flags important ones, drafts replies.</div>
           <div class="dc-arrow">Open Email AI →</div>
         </div>
-        <div class="dash-card" onclick="openExternal('leads')" id="cardLeads">
+        <div class="dash-card" data-sc-construction onclick="openExternal('leads')" id="cardLeads">
           <div class="dc-icon">🔍</div>
           <div class="dc-title">Lead Finder</div>
           <div class="dc-desc">AI scans Zillow, Facebook, Craigslist daily for motivated sellers and renovation jobs.</div>
@@ -387,16 +372,16 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
         <div class="dash-card" onclick="openExternal('video')">
           <div class="dc-icon">🎬</div>
           <div class="dc-title">Video Generator</div>
-          <div class="dc-desc">Upload house photos and AI creates a professional marketing video. 100% free, runs in browser.</div>
+          <div class="dc-desc">Create marketing videos from business photos using the existing video tools.</div>
           <div class="dc-arrow">Create Video →</div>
         </div>
         <div class="dash-card" onclick="openExternal('social')">
           <div class="dc-icon">📱</div>
           <div class="dc-title">Social Media AI</div>
-          <div class="dc-desc">Auto-post project photos to Google Business and Facebook with AI-written captions.</div>
+          <div class="dc-desc">Prepare social media content for your business.</div>
           <div class="dc-arrow">Open Social Media →</div>
         </div>
-        <div class="dash-card" onclick="openExternal('permits')" id="cardPermits">
+        <div class="dash-card" data-sc-construction onclick="openExternal('permits')" id="cardPermits">
           <div class="dc-icon">🏛️</div>
           <div class="dc-title">Permit Agent</div>
           <div class="dc-desc">Enter any US address and get every permit required, codes, fees, and direct apply links.</div>
@@ -608,6 +593,13 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
 <!-- SETTINGS -->
     <div class="p-section" id="sec-settings">
       <h2 style="font-family:'Bebas Neue',sans-serif;font-size:1.8rem;letter-spacing:.04em;margin-bottom:1.25rem">Company Settings</h2>
+      <div class="panel" id="sc-business-settings">
+        <div class="panel-label">Business type</div>
+        <p>Choose the workspace that fits your business. Changing the type will not delete your existing website, projects, or services.</p>
+        <div id="sc-settings-business-picker"></div>
+        <button type="button" id="sc-save-business-type" class="save-btn">Save business type</button>
+        <p id="sc-business-settings-status" role="status" aria-live="polite"></p>
+      </div>
       <div class="panel">
         <div class="panel-label">Company Information</div>
         <label style="font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mid);display:block;margin-bottom:.35rem">Company Name</label>
@@ -674,6 +666,7 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
 </div>
 
 <script type="module">
+import {businessType,isBusinessType,isConstruction,initialBusinessProfile,questionsFor,setupSteps,mountBusinessPicker} from './business-types.mjs';
 import {normalizePhone,validateSchedule,nextActions} from './account-settings.mjs';
 import { initializeApp }                  from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword,
@@ -756,7 +749,7 @@ const DEFAULT_QUESTIONS = [
 
 // ── AUTH STATE ──
 onAuthStateChanged(auth, async user => {
-  if (!user) { currentUser=null;userData=null;window.dispatchEvent(new Event('sc-account-signed-out')); showAuth(); return; }
+  if (!user) { delete document.body.dataset.businessType;delete document.body.dataset.websitePending;currentUser=null;userData=null;window.dispatchEvent(new Event('sc-account-signed-out')); showAuth(); return; }
   currentUser = user;
   await loadUserData(user.uid);
   showPlatform();
@@ -787,9 +780,10 @@ function showPlatform() {
 function renderPlatform() {
   const d = userData || {};
   const coName = d.companyName || currentUser.email;
+  renderBusinessWorkspace(d);
   document.getElementById('headerCompany').textContent = coName;
   document.getElementById('welcomeMsg').textContent    = 'Welcome, ' + (d.firstName || (d.ownerName||'').split(' ')[0] || currentUser.email.split('@')[0]) + '!';
-  document.getElementById('welcomeSub').textContent    = coName + ' · SiteCommand Dashboard';
+  document.getElementById('welcomeSub').textContent    = coName + ' · ' + businessType(d.businessType).label + ' workspace';
 
   // Phone
   if (d.aiPhone) {
@@ -802,12 +796,8 @@ function renderPlatform() {
 
   // Plan features
   const plan = d.plan || 'starter';
-  if (plan !== 'starter') {
-    document.getElementById('cardLeads').style.display = 'block';
-  }
-  if (plan === 'elite') {
-    document.getElementById('cardPermits').style.display = 'block';
-  }
+  document.getElementById('cardLeads').style.display = isConstruction(d.businessType)&&plan!=='starter'?'block':'none';
+  document.getElementById('cardPermits').style.display = isConstruction(d.businessType)&&plan==='elite'?'block':'none';
   document.getElementById('planDisplay').textContent =
     plan.charAt(0).toUpperCase() + plan.slice(1) + ' Plan — $' +
     ({starter:97,professional:197,elite:297}[plan]||97) + '/month';
@@ -827,7 +817,7 @@ function renderPlatform() {
   }
 
   // Greeting
-  const slug = makeSlug(coName);
+  const slug = d.slug || (isConstruction(d.businessType)?makeSlug(coName):'');
   document.getElementById('greetingText').value = d.greeting ||
     'Thank you for calling ' + coName + '. This is our assistant. ' +
     'I am going to ask you a few quick questions so our team can prepare the best response for you. Let\'s get started. ';
@@ -837,18 +827,50 @@ function renderPlatform() {
   setTimeout(updateSubdomainDisplay, 100);
 }
 
+function renderBusinessWorkspace(d) {
+ const t=businessType(d.businessType),construction=isConstruction(t.id);
+ const el=id=>document.getElementById(id);
+ el('sc-business-title').textContent=t.icon+' '+t.label;
+ el('sc-business-description').textContent=t.description;
+ el('sc-business-template').textContent='Recommended design: '+t.template+' · Focus: '+t.focus;
+ document.querySelectorAll('[data-sc-construction]').forEach(node=>node.hidden=!construction);
+ const ready=!!d.slug;
+ el('sc-website-description').textContent=ready?'Review your existing website and make changes.':'Your industry-specific website is planned for Phase 2. Your business profile is ready.';
+ el('sc-website-actions').hidden=!ready;
+ el('sc-website-card').style.display=ready||construction?'':'none';
+ const list=(id,values)=>{const root=el(id);root.replaceChildren();for(const v of values){const li=document.createElement('li');li.textContent=v;root.append(li);}};
+ list('sc-business-checklist',setupSteps(d).map(x=>(x.done?'✓ ':'○ ')+x.label));
+ list('sc-business-recommendations',t.steps);
+ el('sc-business-limits').textContent=construction?'Your existing construction tools remain available.':'Phase 1: your personalized business profile and core tools are available now. '+t.focus+' and industry-specific storefront features will arrive in later phases.';
+ let selected=t.id;
+ mountBusinessPicker(el('sc-settings-business-picker'),{value:t.id,name:'settings-business-type',onChange:id=>{selected=id;el('sc-business-settings-status').textContent='Ready to save '+businessType(id).label+'.';}});
+ el('sc-save-business-type').onclick=async()=>{
+  const user=auth.currentUser,status=el('sc-business-settings-status'),btn=el('sc-save-business-type');
+  if(!user||!isBusinessType(selected))return;
+  btn.disabled=true;
+  try{
+   await setDoc(doc(db,'contractors',user.uid),{businessType:selected,businessOnboardingVersion:1},{merge:true});
+   if(auth.currentUser?.uid!==user.uid)return;
+   const saved=await getDoc(doc(db,'contractors',user.uid));if(saved.data()?.businessType!==selected)throw new Error('Could not verify preference.');
+   userData.businessType=selected;renderPlatform();el('sc-business-settings-status').textContent='Saved and verified. Your existing business data is unchanged.';
+  }catch(error){status.textContent='Unable to save: '+error.message;}finally{btn.disabled=false;}
+ };
+ window.dispatchEvent(new CustomEvent('sc-business-type',{detail:{type:t.id}}));
+ document.body.dataset.businessType=t.id;
+ document.body.dataset.websitePending=String(!construction&&!d.slug);
+}
 function renderLinks(d, slug) {
   const plan       = d.plan || 'starter';
-  const mysite     = 'https://' + slug + '.sitecommand.net';
+  const mysite     = slug?'https://' + slug + '.sitecommand.net':'';
   const platform   = 'https://sitecommand-io.github.io/platform';
   const links = [
-    { icon:'🌐', label:'Your Website',       url: mysite,                             show: true },
-    { icon:'🏗️', label:'Client Portal',      url: mysite + '/portal',                 show: true },
-    { icon:'👷', label:'Crew App',            url: mysite + '/crew',                   show: true },
+    { icon:'🌐', label:'Your Website',       url: mysite,                             show: !!slug },
+    { icon:'🏗️', label:'Client Portal',      url: mysite + '/portal',                 show: !!slug&&isConstruction(d.businessType) },
+    { icon:'👷', label:'Crew App',            url: mysite + '/crew',                   show: !!slug&&isConstruction(d.businessType) },
     { icon:'📧', label:'Email AI',            url: platform + '/email-ai.html',        show: plan !== 'starter' },
-    { icon:'🔍', label:'Lead Finder',         url: platform + '/lead-finder.html',     show: plan !== 'starter' },
+    { icon:'🔍', label:'Lead Finder',         url: platform + '/lead-finder.html',     show: isConstruction(d.businessType)&&plan !== 'starter' },
     { icon:'📱', label:'Social Media AI',     url: platform + '/social-media.html',    show: plan === 'elite' },
-    { icon:'🏛️', label:'Permit Agent',        url: mysite + '/permits',                show: true },
+    { icon:'🏛️', label:'Permit Agent',        url: mysite + '/permits',                show: !!slug&&isConstruction(d.businessType) },
     { icon:'☎️', label:'AI Phone Number',         url: 'tel:' + (d.aiPhone||''), label2: d.aiPhone || 'Not set up yet', show: true },
   ];
   document.getElementById('linksGrid').innerHTML = links.filter(l=>l.show).map(l => `
@@ -861,7 +883,7 @@ function renderLinks(d, slug) {
 }
 
 function renderQuestions() {
-  const qs = userData?.questions || DEFAULT_QUESTIONS;
+  const qs = userData?.questions || questionsFor(userData?.businessType);
   document.getElementById('questionList').innerHTML = qs.map((q,i) => `
     <div class="q-item" id="qi-${i}" draggable="true" ondragstart="dragStart(${i})" ondragover="event.preventDefault()" ondrop="dragDrop(${i})">
       <div class="q-num">${i+1}</div>
@@ -1075,34 +1097,7 @@ window.doLogin = async () => {
   }
 };
 
-window.doSignup = async () => {
-  const co    = document.getElementById('sigCo').value.trim();
-  const name  = document.getElementById('sigName').value.trim();
-  const email = document.getElementById('sigEmail').value.trim();
-  const phone = document.getElementById('sigPhone').value.trim();
-  const state = document.getElementById('sigState').value;
-  const plan  = document.getElementById('sigPlan').value;
-  const pass  = document.getElementById('sigPass').value;
-  const err   = document.getElementById('signupErr');
-  const btn   = document.getElementById('signupBtn');
-  err.textContent = '';
-  if (!co||!name||!email||!phone||!state||!pass) { err.textContent='All fields required.'; return; }
-  if (pass.length<8) { err.textContent='Password must be at least 8 characters.'; return; }
-  btn.disabled=true; btn.textContent='Creating account...';
-  try {
-    const cred = await createUserWithEmailAndPassword(auth, email, pass);
-    const slug = makeSlug(co);
-    await setDoc(doc(db,'contractors',cred.user.uid), {
-      companyName: co, ownerName: name, email, phone, state, plan, slug,
-      questions:   DEFAULT_QUESTIONS,
-      greeting:    'Thank you for calling ' + co + '. This is our assistant. I am going to ask you a few quick questions so our team can prepare the best response for you.',
-      color:       '#c8a96e',
-      aiPhone:     null,
-      status:      'trial',
-      createdAt:   serverTimestamp(),
-    });
-  } catch(e) { err.textContent=e.message; btn.disabled=false; btn.textContent='Start Free Trial →'; }
-};
+window.doSignup = () => { window.location.href='signup.html'; };
 
 window.doReset = async () => {
   const email = document.getElementById('loginEmail').value.trim();
@@ -1131,7 +1126,8 @@ window.copyText = (text, btn) => {
 
 window.openExternal = type => {
   const d       = userData || {};
-  const slug    = d.slug || makeSlug(d.companyName||'');
+  const slug    = d.slug || (isConstruction(d.businessType)?makeSlug(d.companyName||''):'');
+  if(!slug&&['website','portal','crew','permits','editor'].includes(type)){showSection('settings',null);return;}
   const mysite  = 'https://' + slug + '.sitecommand.net';
   const platform= 'https://sitecommand-io.github.io/platform';
   const urls = {
@@ -1186,9 +1182,9 @@ window.checkDomainStatus = async () => {
 
 // Update subdomain display when platform loads
 function updateSubdomainDisplay() {
-  const slug = userData?.slug || makeSlug(userData?.companyName||'');
+  const slug = userData?.slug || (isConstruction(userData?.businessType)?makeSlug(userData?.companyName||''):'');
   const el   = document.getElementById('subdomainDisplay');
-  if (el) el.textContent = slug + '.sitecommand.io';
+  if (el) el.textContent = slug ? slug + '.sitecommand.net' : 'Not assigned — industry website planned for Phase 2';
   const inp = document.getElementById('customDomainInput');
   if (inp && userData?.customDomain) {
     inp.value = userData.customDomain;

@@ -1,0 +1,22 @@
+.sc-business-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.sc-business-option{display:flex;align-items:flex-start;gap:10px;position:relative;background:#fff!important;border:1px solid #cbd9e8;border-radius:12px;padding:14px;color:#173759!important;text-align:left;cursor:pointer;min-width:0}
+.sc-business-option:has(input:checked){background:#e8f1ff!important;border:2px solid #376ab5;padding:13px}
+.sc-business-option:focus-within{outline:3px solid #8eb4ef;outline-offset:2px}
+.sc-business-option input{flex:none;width:18px!important;height:18px!important;margin-top:3px}
+.sc-business-option strong,.sc-business-option small{display:block;overflow-wrap:anywhere}
+.sc-business-option small{font-size:12px;line-height:1.4;color:#526c87;margin-top:4px;font-weight:400}
+.sc-business-icon{font-size:21px;flex:none}
+.sc-business-summary{border:1px solid #cedbeb;background:#f4f8fd;color:#173759;border-radius:14px;padding:18px;margin:12px 0}
+.sc-business-summary h3{margin:0 0 8px;font-size:18px}.sc-business-summary p{margin:6px 0;line-height:1.5}
+.sc-business-summary ul{padding-left:20px;margin:10px 0}.sc-business-summary li{margin:6px 0}
+.sc-business-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sc-business-actions a,.sc-business-actions button{display:inline-block;border:1px solid #aebfda;background:white;color:#173759;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:600;cursor:pointer;font-size:14px}
+.sc-business-actions .primary{background:#173b61;color:#fff}
+.sc-business-summary [hidden],[data-sc-construction][hidden]{display:none!important}
+.sc-business-stage{font-size:12px;font-weight:700;color:#3b638e;text-transform:uppercase;letter-spacing:.08em}
+@media(max-width:520px){.sc-business-options{grid-template-columns:1fr;gap:8px}.sc-business-option{min-height:64px}.sc-business-summary{padding:14px}}
+#sc-signup-selection[hidden],#sc-construction-services[hidden],#sc-slug-line[hidden],#sc-plan-limit[hidden],#sc-website-actions[hidden]{display:none!important}
+body[data-business-type]:not([data-business-type=construction]) :is(#sc-tools-bar,.sc-side-nav) a[href="lead-finder.html"],
+body[data-business-type]:not([data-business-type=construction]) :is(#sc-tools-bar,.sc-side-nav) a[href="permits.html"]{display:none!important}
+body[data-business-type]:not([data-business-type=construction]):not([data-business-type=real-estate]) :is(#sc-tools-bar,.sc-side-nav) :is(a[href="real-estate.html"],a[href="investment-center.html"],a[href="deal-finder.html"],a[href="client-portal.html"]){display:none!important}
+body[data-website-pending=true] :is(#sc-tools-bar,.sc-side-nav) a[href="siteeditor.html"]{display:none!important}

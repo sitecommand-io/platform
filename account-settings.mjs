@@ -1,3 +1,4 @@
+import {businessType,isConstruction} from './business-types.mjs';
 export function normalizePhone(value) {
   const raw=String(value||'').trim().replace(/[\s().-]/g,'');
   const phone=/^\d{10}$/.test(raw)?'+1'+raw:raw;
@@ -10,6 +11,7 @@ export function validateSchedule(time, zone) {
   return {time,zone};
 }
 export function nextActions(profile={}) {
+  if(!isConstruction(profile.businessType))return [...businessType(profile.businessType).steps];
   const items=[];
   if(!profile.slug)items.push('Set your website address');
   if(!profile.tagline || !profile.about)items.push('Complete your website content');
