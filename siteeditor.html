@@ -148,7 +148,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
 </style>
 <link rel="stylesheet" href="sitecommand-3d.css?v=20261119" />
 <link rel="stylesheet" href="sitecommand-navy.css?v=3"><script defer src="sitecommand-workspace.js?v=2"></script>
-<link rel="stylesheet" href="sitecommand-templates.css?v=20261120-luxury"><script defer src="sitecommand-templates.js?v=20261120-contractor-pro"></script>
+<link rel="stylesheet" href="sitecommand-templates.css?v=20261120-luxury"><script defer src="sitecommand-templates.js?v=20261207-studio"></script>
 <style>
 /* Visual builder: preview-first workspace */
 .sc-builder-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;background:#f4f7fc;border-bottom:1px solid #dbe3f0}
@@ -164,7 +164,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
 @media(min-width:900px){.layout.sc-builder-layout{display:grid;grid-template-columns:minmax(290px,360px) minmax(0,1fr)}.layout.sc-builder-layout .preview-panel{min-width:0}}
  .sc-inline-mobile .sc-template-site{max-width:390px;margin:auto}.sc-inline-mobile .ts-links{display:none}.sc-inline-mobile .ts-services{grid-template-columns:1fr!important}.sc-inline-mobile .ts-hero{min-height:400px!important}.sc-inline-mobile .sc-arch-stats{grid-template-columns:1fr!important}
 </style>
-<style>.sc-account-actions{display:flex;gap:9px;align-items:center;margin-left:auto;font-size:12px}.sc-account-actions a,.sc-account-actions button{padding:8px 12px;background:#1d2939;border:1px solid #4d6382;color:#fff;border-radius:7px;cursor:pointer;text-decoration:none}.sc-account-actions [hidden]{display:none!important}@media(max-width:800px){.sc-account-actions{margin-left:auto}.sc-account-actions #sc-account-label{display:none}}</style><style>.sc-drop-zone{display:block;border:2px dashed #8da5c7;border-radius:12px;padding:18px;text-align:center;cursor:pointer;margin:10px 0;overflow-wrap:anywhere}.sc-drop-zone.sc-drag,.photo-slot.sc-drag{outline:3px solid #386aff;background:#e9f0ff;color:#234578}</style></head>
+<style>.sc-account-actions{display:flex;gap:9px;align-items:center;margin-left:auto;font-size:12px}.sc-account-actions a,.sc-account-actions button{padding:8px 12px;background:#1d2939;border:1px solid #4d6382;color:#fff;border-radius:7px;cursor:pointer;text-decoration:none}.sc-account-actions [hidden]{display:none!important}@media(max-width:800px){.sc-account-actions{margin-left:auto}.sc-account-actions #sc-account-label{display:none}}</style><style>.sc-drop-zone{display:block;border:2px dashed #8da5c7;border-radius:12px;padding:18px;text-align:center;cursor:pointer;margin:10px 0;overflow-wrap:anywhere}.sc-drop-zone.sc-drag,.photo-slot.sc-drag{outline:3px solid #386aff;background:#e9f0ff;color:#234578}</style><link rel="stylesheet" href="sitecommand-editor-studio.css?v=20261207"></head>
 <body>
 <header class="sc-bar">
   <a href="platform.html" class="sc-logo"><span>Site</span>Command</a>
@@ -216,8 +216,9 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
  <div><strong>Visual Website Builder</strong><div><small>Click your website preview to edit text, photos or design</small></div></div>
  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
  <button type="button" id="sc-builder-desktop" aria-pressed="true" onclick="setBuilderDevice('desktop')">Desktop</button>
+ <button type="button" id="sc-builder-tablet" aria-pressed="false" onclick="setBuilderDevice('tablet')">Tablet</button>
  <button type="button" id="sc-builder-mobile" aria-pressed="false" onclick="setBuilderDevice('mobile')">Mobile</button>
- <button type="button" onclick="saveChanges()" style="background:#2464ff;color:white">Save Website</button>
+ <button type="button" id="sc-preview-mode" aria-pressed="true" onclick="window.scToggleEditorPreview()">Edit preview</button><button type="button" onclick="saveChanges()" style="background:#2464ff;color:white">Save Website</button>
  </div>
  </div>
  <div class="sc-builder-help" role="status" id="sc-builder-help">Select a heading or section in the preview to edit it. Your changes are saved to your account.</div>
@@ -230,16 +231,24 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
       <button id="saveBtn" type="button" class="save-btn" onclick="saveChanges()">Save Changes</button>
       <span id="saveMsg" role="status" aria-live="polite" style="font-size:.78rem;color:var(--green);overflow-wrap:anywhere">Ready to save</span>
     </div>
+    <div class="sc-studio-tree">
+      <h2>Homepage sections</h2><p>Choose a section to edit. Drag the handle to reorder, or use the arrows.</p>
+      <button class="sc-studio-link" type="button" data-studio-section="header" onclick="scOpenStudioSection('header','logo','')">▤ Header &amp; logo</button>
+      <div id="sc-section-list"></div>
+      <button class="sc-studio-link" type="button" data-studio-section="gallery" onclick="scOpenStudioSection('gallery','photos','sc-project-files')">▧ Project gallery</button>
+      <button class="sc-studio-link" type="button" data-studio-section="footer" onclick="scOpenStudioSection('footer','content','eLocation')">▤ Footer &amp; contact</button>
+      <button class="sc-studio-link" type="button" onclick="scOpenStudioSection('design','design','colorPicker')">◈ Theme settings</button>
+    </div>
     <div class="tab-bar">
-      <button class="tab" onclick="showTab('content',this)">Content</button>
+      <button class="tab on" onclick="showTab('content',this)">Content</button>
       <button class="tab" onclick="showTab('design',this)">Design</button>
-      <button class="tab on" onclick="showTab('templates',this)">Layouts</button>
+      <button class="tab" onclick="showTab('templates',this)">Layouts</button>
       <button class="tab" onclick="showTab('photos',this)">Photos</button>
       <button class="tab" onclick="showTab('logo',this)">Logo</button>
     </div>
 
     <!-- CONTENT TAB -->
-    <div id="tab-content" style="display:none"><div class="ed-section"><div class="ed-section-title">Homepage Sections</div><p>Drag to reorder sections. Save Website to apply changes.</p><div id="sc-section-list"></div></div>
+    <div id="tab-content">
       <div class="ed-section">
         <div class="ed-section-title">Business Info</div>
         <div class="fg"><label for="eTrade">Primary trade — choose the website content that fits your business</label>
@@ -270,7 +279,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
     </div>
 
     <!-- SEVEN WEBSITE LAYOUTS -->
-    <div id="tab-templates">
+    <div id="tab-templates" style="display:none">
       <div class="ed-section">
         <div class="ed-section-title">Choose Your Website Layout</div><div class="sc-luxury-feature" style="padding:18px;margin:14px 0 20px;background:#1e2923;color:#fff;border-radius:12px"><div style="font-size:11px;letter-spacing:.18em;color:#dfcbb2;margin-bottom:8px">FEATURED LUXURY LAYOUT</div><strong style="font-size:22px;letter-spacing:-.04em">Architectural Premium</strong><p style="font-size:13px;line-height:1.6;color:#dce2db;margin:8px 0 14px">The full cinematic architecture website: photo hero, editorial projects, forest-green services and luxury contact page.</p><button type="button" id="sc-luxury-select" style="background:#f2eee6;color:#1b2820;border:0;padding:12px 16px;border-radius:4px;font-weight:700;cursor:pointer">Preview Architectural Premium →</button></div>
         <p style="font-size:12px;line-height:1.6;color:#71839b;margin-bottom:14px">Select from eight professionally designed layouts, including Architectural Premium. Preview before saving. Your business information and existing photos stay unchanged.</p>
@@ -491,6 +500,7 @@ function populateFields() {
   });
   document.getElementById('colorPicker').value = selectedColor;
   document.getElementById('colorHex').value   = selectedColor;
+  window.scEditorLogoUrl=d.logoUrl||"";
   sectionOrder=normalizeSectionOrder(d.sectionOrder);renderSectionManager();
   heroSlides = Array.isArray(d.heroSlides) ? d.heroSlides.filter(x=>typeof x==='string'&&x.startsWith('https://')) : [];
   renderSlideshow();
@@ -509,11 +519,15 @@ function populateFields() {
 // ── SERVICES ──────────────────────────────────────────────────
 function renderServices() {
   const svcs = userData.services || [];
-  document.getElementById('svcList').innerHTML = svcs.map((s,i) => `
-    <div class="svc-row">
-      <span class="svc-row-name">${s}</span>
-      <button class="svc-row-del" onclick="removeService(${i})">✕</button>
-    </div>`).join('');
+  const list=document.getElementById('svcList');list.replaceChildren();
+  svcs.forEach((name,i)=>{
+    const row=document.createElement('div');row.className='svc-row';
+    const label=document.createElement('input');label.className='svc-row-name';label.value=String(name);label.setAttribute('aria-label','Service '+(i+1));label.addEventListener('change',()=>{const val=label.value.trim();if(!val){label.value=name;return;}userData.services[i]=val;renderServices();scheduleSave();});row.append(label);
+    for(const [text,delta] of [['↑',-1],['↓',1]]){const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-label','Move service '+(delta<0?'up':'down'));b.disabled=i+delta<0||i+delta>=svcs.length;b.onclick=()=>{[svcs[i],svcs[i+delta]]=[svcs[i+delta],svcs[i]];renderServices();scheduleSave();};row.append(b);}
+    const del=document.createElement('button');del.type='button';del.className='svc-row-del';del.textContent='✕';del.setAttribute('aria-label','Remove '+name);del.onclick=()=>removeService(i);row.append(del);list.append(row);
+  });
+  window.scEditorServices=[...svcs];
+  window.dispatchEvent(new CustomEvent('sc-editor-local-preview'));
 }
 window.removeService = i => {
   userData.services.splice(i,1);
@@ -616,11 +630,18 @@ function normalizeSectionOrder(value){
 }
 function renderSectionManager(){
  const root=document.getElementById('sc-section-list');if(!root)return;root.replaceChildren();
- const labels={hero:'Homepage Slideshow',services:'Services',trust:'Why Choose Us',contact:'Contact'};
+ const labels={hero:'Slideshow',services:'Services',trust:'About / Why choose us',contact:'Contact'};
+ window.scStudioSectionOrder=[...sectionOrder];
  sectionOrder.forEach((id,i)=>{
-  const row=document.createElement('div');row.draggable=true;row.style.cssText='display:flex;align-items:center;gap:8px;padding:12px;margin:6px 0;border:1px solid #ccd6e4;border-radius:8px';
-  const label=document.createElement('strong');label.textContent='⠿ '+labels[id];label.style.flex='1';row.append(label);
-  for(const [txt,d] of [['↑',-1],['↓',1]]){const btn=document.createElement('button');btn.type='button';btn.textContent=txt;btn.disabled=i+d<0||i+d>=sectionOrder.length;btn.onclick=()=>moveHomepageSection(i,i+d);row.append(btn)}
+  const row=document.createElement('div');row.draggable=true;row.className='sc-order-row';row.dataset.scSection=id;
+  const handle=document.createElement('button');handle.type='button';handle.className='sc-handle';handle.textContent='⠿';handle.setAttribute('aria-label','Drag '+labels[id]);row.append(handle);
+  const label=document.createElement('button');label.type='button';label.className='sc-order-label';label.textContent=labels[id];label.onclick=()=>scOpenStudioSection(id,id==='hero'?'photos':'content',id==='services'?'addSvcInput':id==='trust'?'eAbout':id==='contact'?'ePhone':'sc-slide-drop');row.append(label);
+  let target=null;
+  handle.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;e.preventDefault();handle.setPointerCapture(e.pointerId);});
+  handle.addEventListener('pointermove',e=>{if(!handle.hasPointerCapture(e.pointerId))return;const next=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-sc-section]');target=next?.dataset.scSection||null;document.querySelectorAll('.sc-drop-target').forEach(x=>x.classList.remove('sc-drop-target'));next?.classList.add('sc-drop-target');});
+  handle.addEventListener('pointerup',e=>{if(!handle.hasPointerCapture(e.pointerId))return;handle.releasePointerCapture(e.pointerId);document.querySelectorAll('.sc-drop-target').forEach(x=>x.classList.remove('sc-drop-target'));if(target)moveHomepageSection(i,sectionOrder.indexOf(target));target=null;});
+  handle.addEventListener('pointercancel',()=>{target=null;document.querySelectorAll('.sc-drop-target').forEach(x=>x.classList.remove('sc-drop-target'));});
+  for(const [txt,d] of [['↑',-1],['↓',1]]){const btn=document.createElement('button');btn.type='button';btn.textContent=txt;btn.setAttribute('aria-label','Move '+labels[id]+(d<0?' up':' down'));btn.disabled=i+d<0||i+d>=sectionOrder.length;btn.onclick=()=>moveHomepageSection(i,i+d);row.append(btn)}
   row.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',id));
   row.addEventListener('dragover',e=>e.preventDefault());
   row.addEventListener('drop',e=>{e.preventDefault();moveHomepageSection(sectionOrder.indexOf(e.dataTransfer.getData('text/plain')),i)});
@@ -634,6 +655,13 @@ function moveHomepageSection(from,to){
  window.dispatchEvent(new CustomEvent('sc-builder-sections',{detail:{order:[...sectionOrder]}}));
 }
 window.moveHomepageSection=moveHomepageSection;
+window.scMoveSectionById=(from,to)=>moveHomepageSection(sectionOrder.indexOf(from),sectionOrder.indexOf(to));
+window.scOpenStudioSection=(id,tab,field)=>{
+ window.scSelectedStudioSection=id;
+ window.dispatchEvent(new CustomEvent('sc-builder-edit',{detail:{field,section:tab,label:id}}));
+ document.querySelectorAll('#sc-template-stage [data-sc-section]').forEach(el=>el.classList.toggle('sc-selected',el.dataset.scSection===id));
+};
+renderSectionManager();
 function renderSlideshow(){
  window.scEditorHeroSlides=[...heroSlides];
  window.dispatchEvent(new CustomEvent('sc-editor-local-preview'));
@@ -851,7 +879,7 @@ window.scPublishLogo=async()=>{
   await setDoc(doc(db,'contractors',uid),{logoUrl:url,logoSvg:'',updatedAt:serverTimestamp()},{merge:true});
   const verified=await getDocFromServer(doc(db,'contractors',uid));
   if(verified.data()?.logoUrl!==url)throw Error('Logo save could not be verified');
-  userData.logoUrl=url;selectedLogo=null;userData.logoSvg='';
+  userData.logoUrl=url;window.scEditorLogoUrl=url;selectedLogo=null;userData.logoSvg='';window.dispatchEvent(new CustomEvent('sc-editor-local-preview'));
   rememberMedia(url);updatePreview();
   scPendingLogo=null;URL.revokeObjectURL(scPendingLogoUrl);scPendingLogoUrl='';
   document.getElementById('sc-logo-result').src=url;document.getElementById('sc-logo-header').src=url;
@@ -1042,9 +1070,11 @@ window.showTab = (id, btn) => {
 window.setBuilderDevice=device=>{
  const panel=document.querySelector('.preview-panel');
  panel?.classList.toggle('sc-builder-mobile',device==='mobile');
+ panel?.classList.toggle('sc-builder-tablet',device==='tablet');
  document.getElementById('sc-inline-preview')?.classList.toggle('sc-inline-mobile',device==='mobile');
  document.getElementById('sc-inline-preview-content')?.classList.toggle('sc-inline-mobile',device==='mobile');
- document.getElementById('sc-builder-desktop').setAttribute('aria-pressed',String(device!=='mobile'));
+ document.getElementById('sc-builder-desktop').setAttribute('aria-pressed',String(device==='desktop'));
+ document.getElementById('sc-builder-tablet').setAttribute('aria-pressed',String(device==='tablet'));
  document.getElementById('sc-builder-mobile').setAttribute('aria-pressed',String(device==='mobile'));
 };
 window.addEventListener('sc-builder-edit',event=>{
@@ -1053,7 +1083,7 @@ window.addEventListener('sc-builder-edit',event=>{
  const tab=document.querySelector('.tab-bar .tab[onclick*="'+section+'"]');
  if(tab)showTab(section,tab);
  const input=target&&document.getElementById(target);
- if(input){input.scrollIntoView({behavior:'smooth',block:'center'});input.focus();}
+ if(input){input.scrollIntoView({behavior:'smooth',block:'center'});if(input.getClientRects().length&&input.type!=='file')input.focus({preventScroll:true});}
  document.getElementById('sc-builder-help').textContent='Editing '+(event.detail?.label||'website section')+'. Make your change, then click Save Website.';
 });
 // Layout selection persists only a template identifier; no other fields are overwritten.

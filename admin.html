@@ -92,6 +92,10 @@
     <div class="stat-card"><div class="stat-label">New This Week</div><div class="stat-value sv-blue" id="stWeek">0</div><div class="stat-sub">last 7 days</div></div>
   </div>
 
+  <div class="section-title">Account deletion requests</div>
+  <p style="margin:8px 0">Verify cancellation, website removal, saved data and connected services before confirming completion. This queue never deletes customer data automatically.</p>
+  <button type="button" id="sc-refresh-deletions">Refresh requests</button>
+  <div id="sc-deletion-queue" role="status" style="margin:12px 0"></div>
   <!-- SIGNUPS LIST -->
   <div class="section-title">All Signups</div>
   <div class="signup-list" id="signupList">
@@ -102,7 +106,7 @@
 <script type="module">
 import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, getIdTokenResult } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { getFirestore, collection, getDocs, updateDoc, doc, orderBy, query } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { getFirestore, collection, getDocs, updateDoc, doc, orderBy, query, where } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 const app = getApps()[0] || initializeApp({
   apiKey:"AIzaSyBZbHlYkqVrpkB4U0tPWcg60maRWCmOg-8",
@@ -127,6 +131,25 @@ setInterval(() => {
   document.getElementById('liveTime').textContent = new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
 }, 1000);
 
+async function loadDeletionRequests(){
+ if(!adminAuthorized)return;
+ const root=document.getElementById('sc-deletion-queue');root.textContent='Loading deletion requests…';
+ try{
+  const snapshot=await getDocs(query(collection(db,'supportRequests'),where('status','==','open')));
+  const requests=snapshot.docs.filter(d=>String(d.data().message||'').startsWith('ACCOUNT DELETION REQUEST:'));
+  root.replaceChildren();
+  if(!requests.length){root.textContent='No open account deletion requests.';return;}
+  for(const record of requests){
+   const d=record.data(),row=document.createElement('div');row.style.cssText='border:1px solid #8794a8;padding:14px;margin:10px 0;border-radius:8px';
+   const text=document.createElement('p');text.textContent=(d.ownerEmail||'No email')+' · '+d.ownerUid+' — '+d.message;row.append(text);
+   const btn=document.createElement('button');btn.type='button';btn.textContent='Mark completed after verified deletion';btn.onclick=async()=>{
+    if(!adminAuthorized||!confirm('Confirm only if billing, website, account authentication, data and connected services have already been handled. This does not perform deletion.'))return;
+    btn.disabled=true;try{await updateDoc(doc(db,'supportRequests',record.id),{status:'completed'});await loadDeletionRequests();}catch(error){btn.disabled=false;root.append(document.createTextNode(error.message));}
+   };row.append(btn);root.append(row);
+  }
+ }catch(error){root.textContent='Unable to load deletion requests: '+error.message;}
+}
+document.getElementById('sc-refresh-deletions').onclick=loadDeletionRequests;
 async function loadSignups() {
   if (!adminAuthorized) return;
   try {
@@ -257,6 +280,7 @@ onAuthStateChanged(auth, async user => {
     adminAuthorized = true;
     accessBanner.textContent='Administrator session verified.';
     await loadSignups();
+    await loadDeletionRequests();
   } catch (error) { accessBanner.textContent='Administrator verification failed: '+error.message; }
 });
 </script>

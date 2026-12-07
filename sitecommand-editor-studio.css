@@ -1,0 +1,64 @@
+/* SiteCommand Studio: a compact, preview-first workspace. */
+body {background:#edf1f6!important;color:#18314f!important}
+body .sc-builder-top {padding:12px 20px;background:white;gap:12px;border-bottom:1px solid #d8e0eb}
+body .sc-builder-top strong {font-size:19px;letter-spacing:-.4px;color:#163a5d}
+body .sc-builder-top button {font-size:13px;padding:9px 13px;border-radius:7px}
+body .sc-builder-top button[aria-pressed=true]{background:#173b61!important;color:#fff!important}
+body .sc-builder-help {background:#e5edf8;color:#294c73;padding:9px 20px}
+body .layout.sc-builder-layout {display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100dvh - 150px);align-items:start;gap:0}
+body .editor-panel {background:white!important;border-right:1px solid #d7e1ec;height:calc(100dvh - 150px);overflow:auto;min-width:0}
+body .preview-panel {display:block!important;min-width:0;height:calc(100dvh - 150px);background:#e6edf5!important;overflow:hidden}
+body .sc-template-stage {padding:40px clamp(12px,3vw,45px) 65px;overflow:auto;height:100%;background:#e6edf5}
+body .sc-template-site {max-width:1170px;width:100%;margin:auto;box-shadow:0 4px 22px #1c35501c;border-radius:8px;min-height:500px}
+body .preview-label {z-index:4;max-width:95%;white-space:normal;text-align:center;background:#163a5d;color:white;top:8px;font-size:11px}
+body .preview-toolbar {z-index:4;background:#173b61;color:white;max-width:100%;overflow:auto}
+body .preview-panel.sc-builder-tablet .sc-template-site,body .preview-panel.sc-builder-tablet .preview-frame {max-width:768px;margin:auto}
+body .preview-panel.sc-builder-mobile .sc-template-site,body .preview-panel.sc-builder-mobile .preview-frame {max-width:390px;margin:auto}
+body .preview-panel.sc-builder-mobile .sc-template-site h1 {font-size:35px!important}
+body .preview-panel.sc-builder-mobile .ts-hero {padding:38px 20px!important;min-height:300px!important}
+body .preview-panel.sc-builder-mobile .ts-nav {flex-wrap:wrap}
+body .editor-panel .tab-bar {position:sticky;top:0;z-index:3;background:white!important;display:flex;flex-wrap:wrap;gap:3px;padding:8px}
+body .editor-panel .tab {padding:8px 9px;color:#34536f!important;background:#eef3f9;font-size:12px;border-radius:6px}
+body .editor-panel .tab.on {color:#fff!important;background:#173b61!important}
+body .editor-panel .ed-section {padding:16px;border-bottom:1px solid #e4e9ef}
+body .editor-panel .ed-section-title {color:#183a5c!important;font-weight:700}
+body .editor-panel .fg label {color:#3a5067!important}
+body .editor-panel input:not([type=checkbox]):not([type=file]):not([type=color]),body .editor-panel textarea,body .editor-panel select {max-width:100%;color:#142f4b!important;background:white!important;border:1px solid #cbd7e5!important}
+body .editor-panel .save-btn {background:#173b61!important;color:white!important}
+.sc-studio-tree {padding:14px 12px;background:#fff;border-bottom:1px solid #dce5f0}
+.sc-studio-tree h2 {font-size:15px;color:#173b61;margin:0 0 10px}
+.sc-studio-tree p{font-size:12px;color:#60758d;margin-bottom:8px}
+.sc-studio-link,.sc-order-row {display:flex;align-items:center;gap:6px;width:100%;padding:6px;margin:3px 0;background:#f3f6fa;border:1px solid #e4eaf2;border-radius:7px;color:#244362}
+.sc-studio-link {text-align:left;cursor:pointer;font-weight:600;padding:10px}
+.sc-studio-link[aria-current=true],.sc-order-row:focus-within {background:#dfeafd;border-color:#84a6dc}
+.sc-order-row button {cursor:pointer;background:transparent;border:0;color:#244362;font-size:14px;min-width:28px;min-height:34px}
+.sc-order-row .sc-order-label {flex:1;text-align:left;font-size:13px;font-weight:600}
+.sc-order-row .sc-handle {touch-action:none;cursor:grab;font-size:18px}
+.sc-order-row.sc-drop-target, [data-sc-section].sc-drop-target{outline:3px solid #3679d4;outline-offset:-3px}
+#sc-template-stage [data-sc-section] {position:relative}
+#sc-template-stage [data-sc-section].sc-selected {outline:3px solid #3679d4;outline-offset:-3px}
+body .sc-builder-mobile [data-sc-section] {max-width:100%}
+#sc-inline-preview {display:none!important}
+@media(max-width:800px) {
+ body .layout.sc-builder-layout{grid-template-columns:1fr}
+ body .editor-panel{height:auto;overflow:visible;grid-row:2;border:0}
+ body .preview-panel{grid-row:1;height:clamp(320px,56dvh,520px)}
+ body .sc-template-stage{padding:34px 10px 16px}
+ body .sc-builder-top{padding:9px 12px}
+ body .sc-builder-top button{min-height:40px}
+ body .sc-builder-top small{display:none}
+ body .preview-toolbar{display:none}
+ body .sc-studio-tree{padding:12px}
+ body .sc-order-row button{min-width:39px;min-height:42px}
+}
+/* The editor is a focused workspace, not the dashboard's three-column navigation. */
+body.sc-workspace {padding:0!important;background:#edf1f6!important;background-image:none!important}
+body.sc-workspace .sc-sidebar,body.sc-workspace .sc-workspace-top,body.sc-workspace .sc-mobile-backdrop{display:none!important}
+body.sc-workspace .sc-bar {display:flex!important;position:relative;top:auto;height:54px;background:#173b61!important;color:white;padding:0 20px}
+body.sc-workspace .sc-bar .sc-nav,body.sc-workspace .sc-tabs {display:none!important}
+body.sc-workspace .sc-bar .sc-logo,body.sc-workspace .sc-bar .sc-logo span {color:white!important}
+body.sc-workspace .sc-template-site h1,body.sc-workspace .sc-template-site h2{color:inherit!important}
+body .sc-template-site .ts-foot h2 {font-size:22px;margin-bottom:8px}
+body .sc-template-site .ts-foot {opacity:1}
+.preview-panel [hidden]{display:none!important}
+@media(max-width:420px){body.sc-workspace .sc-bar{padding:0 12px}.sc-pg{display:none}.sc-account-actions{gap:4px}}
