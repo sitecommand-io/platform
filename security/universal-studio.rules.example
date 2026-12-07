@@ -1,0 +1,5 @@
+// Add inside the existing /databases/{database}/documents match.
+// Ensure no broader wildcard grants access to this private path.
+match /contractors/{uid}/universalStudio/{document} {
+  allow read, write: if request.auth != null && request.auth.uid == uid;
+}
