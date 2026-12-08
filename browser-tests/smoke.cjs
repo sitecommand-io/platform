@@ -8,6 +8,10 @@ const context=await browser.newContext({viewport:{width,height:900},isMobile:wid
 const p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
 const base=process.env.BASE_URL||'http://127.0.0.1:8765';
 await p.goto(base+'/universal-studio.html?demo=1');await p.locator('[data-action=addSection]').waitFor();
+const rows=p.locator('[data-drag=section]');const firstId=await rows.first().locator('[data-action=section]').getAttribute('data-id');
+if(width>=500){await rows.first().locator('.drag-handle').dragTo(rows.nth(1));}
+else {await rows.first().scrollIntoViewIfNeeded();const start=await rows.first().locator('.drag-handle').boundingBox(),end=await rows.nth(1).boundingBox();const cdp=await context.newCDPSession(p),a={x:start.x+start.width/2,y:start.y+start.height/2},b={x:end.x+end.width/2,y:end.y+end.height/2};await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[a]});await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[b]});await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach();}
+assert.equal(await rows.nth(1).locator('[data-action=section]').getAttribute('data-id'),firstId,'drag reorder failed at '+width);
 const count=()=>p.locator('[data-drag=section]').count();const n=await count();
 await p.locator('[data-field=addSection]').selectOption('slideshow');await p.locator('button[data-action=addSection]').click();assert.equal(await count(),n+1);
 await p.locator('[data-field="section.title"]').fill('Test slideshow');await p.locator('[data-field="section.title"]').press('Tab');
