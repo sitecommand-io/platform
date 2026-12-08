@@ -1,0 +1,29 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
+try{
+for(const width of [1440,768,390,320]){
+const context=await browser.newContext({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500});
+const p=await context.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
+const base=process.env.BASE_URL||'http://127.0.0.1:8765';
+await p.goto(base+'/universal-studio.html?demo=1');await p.locator('[data-action=addSection]').waitFor();
+const count=()=>p.locator('[data-drag=section]').count();const n=await count();
+await p.locator('[data-field=addSection]').selectOption('slideshow');await p.locator('button[data-action=addSection]').click();assert.equal(await count(),n+1);
+await p.locator('[data-field="section.title"]').fill('Test slideshow');await p.locator('[data-field="section.title"]').press('Tab');
+await p.locator('button[data-action=duplicate]').click();assert.equal(await count(),n+2);
+await p.locator('button[data-action=undo]').click();assert.equal(await count(),n+1);
+await p.locator('button[data-action=redo]').click();assert.equal(await count(),n+2);
+await p.locator('button[data-action=hide]').click();
+await p.locator('button[data-action=device][data-id=Mobile]').click();
+await p.locator('#save').click();await p.reload();await p.locator('[data-action=addSection]').waitFor();assert.equal(await count(),n+2);
+for(const tab of ['Products','Orders','Customers','Analytics','Suppliers','Channels','Settings','Editor'])await p.locator('button[data-action=tab][data-id="'+tab+'"]').click();
+assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Studio overflow at '+width);
+await p.goto(base+'/business-hub.html?demo=1');await p.locator('#nav button').first().waitFor();
+const tabs=await p.locator('#nav button').count();for(let i=0;i<tabs;i++)await p.locator('#nav button').nth(i).click();
+assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Hub overflow at '+width);
+assert.deepEqual(errors,[]);console.log('PASS '+width+'px: editor edits, undo/redo, persistence, eight studio tabs, '+tabs+' hub tabs, no overflow or JS errors');
+await context.close();
+}
+}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
