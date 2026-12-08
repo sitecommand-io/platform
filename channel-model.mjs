@@ -14,3 +14,13 @@ export function recordTracking(f,t){if(!['approved-manual','tracking-recorded'].
 export function exportCatalog(site){return encode([['sku','name','price','stock','description'],...site.products.filter(p=>p.active).flatMap(p=>p.variants.map(v=>[v.sku,p.name,v.price/100,v.stock,p.description]))])}
 export function importChannelOrders(ops,accountId,input){if(!ops.channelAccounts.some(a=>a.id===accountId))throw Error('Select a channel');const rows=csv(input);if(rows.length>500)throw Error('Maximum 500 rows');const seen=new Set();const next=rows.map(r=>{if(!r.order_id||!r.sku||!r.quantity||r.total==null||!r.total)throw Error('Required: order_id,sku,quantity,total');const quantity=Number(r.quantity);if(!Number.isInteger(quantity)||quantity<1)throw Error('Invalid quantity');const key=accountId+':'+r.order_id+':'+r.sku;if(seen.has(key))throw Error('Duplicate order line');seen.add(key);return {key,accountId,externalId:r.order_id,sku:r.sku,quantity,total:cents(r.total),status:r.status||'imported',applied:false}});for(const r of next){const old=ops.channelOrders.find(x=>x.key===r.key);if(!old)ops.channelOrders.push(r);else if(!old.applied)Object.assign(old,r)}return next.length}
 export function reconcile(site,row){if(row.applied)throw Error('Already reconciled');const matches=site.products.flatMap(p=>p.variants).filter(v=>v.sku===row.sku);if(matches.length!==1)throw Error('SKU must match exactly one variant');if(matches[0].stock<row.quantity)throw Error('Insufficient stock');matches[0].stock-=row.quantity;row.applied=true}
+export function compareMarketplaceInventory(site,rows){
+ const variants=site.products.flatMap(p=>p.variants);
+ return rows.map((r,index)=>{const matches=r.sku?variants.filter(v=>v.sku===r.sku):[];const unique=matches.length===1&&rows.filter(x=>x.sku===r.sku).length===1;return {index,sku:r.sku,name:r.name,remote:r.stock,local:unique?matches[0].stock:null,eligible:unique&&Number.isSafeInteger(r.stock)&&r.stock>=0&&r.stock!==matches[0].stock}});
+}
+export function applyMarketplaceInventory(site,rows,indices){
+ const changes=compareMarketplaceInventory(site,rows),selected=[...new Set(indices)];
+ if(!selected.length||selected.some(i=>!changes[i]?.eligible))throw Error('Select valid unique SKU changes only');
+ for(const i of selected){const r=rows[i];site.products.flatMap(p=>p.variants).find(v=>v.sku===r.sku).stock=r.stock}
+ return selected.length;
+}
