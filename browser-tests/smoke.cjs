@@ -11,6 +11,8 @@ await p.goto(base+'/universal-studio.html?demo=1');await p.locator('[data-action
 const count=()=>p.locator('[data-drag=section]').count();const n=await count();
 await p.locator('[data-field=addSection]').selectOption('slideshow');await p.locator('button[data-action=addSection]').click();assert.equal(await count(),n+1);
 await p.locator('[data-field="section.title"]').fill('Test slideshow');await p.locator('[data-field="section.title"]').press('Tab');
+await p.locator('[data-field="section.align"]').selectOption('center');
+await p.locator('[data-field="section.spacing"]').selectOption('spacious');
 await p.locator('button[data-action=duplicate]').click();assert.equal(await count(),n+2);
 await p.locator('button[data-action=undo]').click();assert.equal(await count(),n+1);
 await p.locator('button[data-action=redo]').click();assert.equal(await count(),n+2);
@@ -20,6 +22,10 @@ await p.locator('#save').click();await p.reload();await p.locator('[data-action=
 for(const tab of ['Products','Orders','Customers','Analytics','Suppliers','Channels','Settings','Editor'])await p.locator('button[data-action=tab][data-id="'+tab+'"]').click();
 assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Studio overflow at '+width);
 await p.goto(base+'/business-hub.html?demo=1');await p.locator('#nav button').first().waitFor();
+await p.locator('[data-action=recommend][data-id=marketing]').click();
+await p.locator('[data-action=recommendDraft][data-id=marketing]').click();
+await p.locator('[data-action=campaignDraft]').click();
+await p.getByText('New campaign',{exact:true}).waitFor();
 const tabs=await p.locator('#nav button').count();for(let i=0;i<tabs;i++)await p.locator('#nav button').nth(i).click();
 assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Hub overflow at '+width);
 assert.deepEqual(errors,[]);console.log('PASS '+width+'px: editor edits, undo/redo, persistence, eight studio tabs, '+tabs+' hub tabs, no overflow or JS errors');

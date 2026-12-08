@@ -9,3 +9,26 @@ export function markPaid(data,id,today){const x=data.records.invoices.find(x=>x.
 export function dailyPlan(data,today){const r=report(data,today),actions=[];if(r.due.length)actions.push(...r.due.map(t=>'Complete: '+t.name));if(r.bookings.length)actions.push(...r.bookings.map(b=>'Prepare for booking: '+b.name+' '+b.time));if(r.outstanding)actions.push('Review outstanding invoices: '+money(r.outstanding));if(r.leads)actions.push('Follow up with '+r.leads+' new lead(s)');if(r.goal>r.revenue)actions.push('Review revenue gap: '+money(r.goal-r.revenue));return actions.length?actions:['Review your progress and schedule the next priority.']}
 export function assistedDraft({kind,name,details,goal},data,today){if(!name.trim())throw Error('Enter a business or product name');const context=details.trim()||'your needs',r=report(data,today);switch(kind){case 'Product description':return name+'\n'+context+'\nReview the specifications, availability and delivery terms before publishing.';case 'Ad copy':return 'Discover '+name+' — '+context+'. Contact us to learn more.\nReview claims and add the actual offer and terms.';case 'Customer reply':return 'Hello, thank you for contacting '+name+'. We appreciate your message about '+context+'. We will review your request and follow up with the next steps.';case 'Weekly plan':return 'Weekly plan for '+name+'\n'+dailyPlan(data,today).join('\n')+'\nReview results Friday and adjust next week.';case 'Monthly plan':return 'Monthly plan for '+name+'\nGoal: '+(goal||money(r.goal))+'\nCurrent recorded revenue: '+money(r.revenue)+'\n'+dailyPlan(data,today).join('\n');case 'Competitor analysis':return 'Research checklist for '+name+'\nCompare real competitor prices, delivery, reviews, positioning and policies. No external research has been performed.';case 'Product discovery':return 'Evaluate '+context+' using verified supplier cost, delivery, actual demand, returns and fees. No live market demand data is available.';case 'Sales analysis':return 'Recorded revenue '+money(r.revenue)+'; expenses '+money(r.expenses)+'; outstanding invoices '+money(r.outstanding)+'. No external sales data has been imported.';default:return name+'\n'+context}}
 export function landingDraft(name,details,type='other'){const s=createSite(name,type);s.pages[0].sections[0].body=details;return s}
+
+// Deterministic recommendations from recorded data; no invented performance claims.
+export function recommendations(data,today){
+ const r=report(data,today),items=[];
+ const add=(key,priority,title,detail,kind)=>items.push({key,priority,title,detail,kind});
+ if(r.due.length)add('tasks','high','Clear overdue tasks',r.due.length+' open task(s) due today or earlier.','Weekly plan');
+ if(r.outstanding>0)add('collections','high','Follow up on issued invoices',money(r.outstanding)+' recorded outstanding.','Customer reply');
+ if(r.leads>0)add('leads','high','Follow up with new leads',r.leads+' recorded new lead(s).','Customer reply');
+ if(r.goal>r.revenue)add('goal','medium','Review revenue goal',money(r.goal-r.revenue)+' gap to the monthly goal.','Monthly plan');
+ if(!data.records.campaigns.some(x=>['draft','scheduled'].includes(x.status)))add('marketing','medium','Prepare a marketing campaign','No draft or scheduled campaign in this workspace.','Ad copy');
+ if(!items.length)add('review','normal','Review business performance','Check your recorded metrics and set a next priority.','Weekly plan');
+ return items;
+}
+export function applyRecommendation(data,item,today){
+ if(!recommendations(data,today).some(x=>x.key===item.key))throw Error('Recommendation no longer applies');
+ const title='Recommended: '+item.title;
+ if(data.records.tasks.some(x=>x.name===title&&x.status==='open'))throw Error('Already on your task list');
+ return saveRecord(data,'tasks',{name:title,due:today,status:'open',notes:item.detail});
+}
+export function campaignFromDraft(data,text,name,channel,today){
+ if(!String(text||'').trim())throw Error('Generate a draft first');
+ return saveRecord(data,'campaigns',{name,channel,date:today,status:'draft',content:text});
+}
