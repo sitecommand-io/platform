@@ -27,3 +27,6 @@ jobs:
           python3 -m http.server 8765 >/tmp/sitecommand-http.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/universal-studio.html >/dev/null && break; sleep 1; done
           node browser-tests/smoke.cjs
+
+      - name: Check ChatGPT connection workflow on four viewport sizes
+        run: node browser-tests/chatgpt.cjs
