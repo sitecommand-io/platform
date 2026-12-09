@@ -218,7 +218,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
  <button type="button" id="sc-builder-desktop" aria-pressed="true" onclick="setBuilderDevice('desktop')">Desktop</button>
  <button type="button" id="sc-builder-tablet" aria-pressed="false" onclick="setBuilderDevice('tablet')">Tablet</button>
  <button type="button" id="sc-builder-mobile" aria-pressed="false" onclick="setBuilderDevice('mobile')">Mobile</button>
- <button type="button" id="sc-preview-mode" aria-pressed="true" onclick="window.scToggleEditorPreview()">Edit preview</button><button type="button" onclick="saveChanges()" style="background:#2464ff;color:white">Save Website</button>
+ <button type="button" id="sc-preview-mode" aria-pressed="true" onclick="window.scToggleEditorPreview()">Preview Website</button><button type="button" onclick="saveChanges()" style="background:#2464ff;color:white">Save Website</button>
  </div>
  </div>
  <div class="sc-builder-help" role="status" id="sc-builder-help">Select a heading or section in the preview to edit it. Your changes are saved to your account.</div>
@@ -350,13 +350,13 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
       </div>
       <div class="ed-section">
         <div class="ed-section-title">Photo URLs (alternative)</div>
-        <p style="font-size:.78rem;color:var(--mid);margin-bottom:.65rem">Paste photo URLs if you have them hosted elsewhere.</p>
-        <div class="fg" style="margin-bottom:.5rem"><label>Photo 1</label><input id="photoUrl0" oninput="updatePhotoUrl(0)" placeholder="https://..."/></div>
-        <div class="fg" style="margin-bottom:.5rem"><label>Photo 2</label><input id="photoUrl1" oninput="updatePhotoUrl(1)" placeholder="https://..."/></div>
-        <div class="fg" style="margin-bottom:.5rem"><label>Photo 3</label><input id="photoUrl2" oninput="updatePhotoUrl(2)" placeholder="https://..."/></div>
-        <div class="fg" style="margin-bottom:.5rem"><label>Photo 4</label><input id="photoUrl3" oninput="updatePhotoUrl(3)" placeholder="https://..."/></div>
-        <div class="fg" style="margin-bottom:.5rem"><label>Photo 5</label><input id="photoUrl4" oninput="updatePhotoUrl(4)" placeholder="https://..."/></div>
-        <div class="fg" style="margin-bottom:.5rem"><label>Photo 6</label><input id="photoUrl5" oninput="updatePhotoUrl(5)" placeholder="https://..."/></div>
+        <p style="font-size:.78rem;color:var(--mid);margin-bottom:.65rem">Paste a public HTTPS image link (not a webpage or Google Images search result). The photo will appear here and in the editable gallery after it loads.</p>
+        <div class="fg" style="margin-bottom:.5rem"><label>Photo 1</label><input id="photoUrl0" oninput="updatePhotoUrl(0)" placeholder="https://..." aria-describedby="photoUrlStatus0"/><small id="photoUrlStatus0" role="status"></small></div>
+        <div class="fg" style="margin-bottom:.5rem"><label>Photo 2</label><input id="photoUrl1" oninput="updatePhotoUrl(1)" placeholder="https://..." aria-describedby="photoUrlStatus1"/><small id="photoUrlStatus1" role="status"></small></div>
+        <div class="fg" style="margin-bottom:.5rem"><label>Photo 3</label><input id="photoUrl2" oninput="updatePhotoUrl(2)" placeholder="https://..." aria-describedby="photoUrlStatus2"/><small id="photoUrlStatus2" role="status"></small></div>
+        <div class="fg" style="margin-bottom:.5rem"><label>Photo 4</label><input id="photoUrl3" oninput="updatePhotoUrl(3)" placeholder="https://..." aria-describedby="photoUrlStatus3"/><small id="photoUrlStatus3" role="status"></small></div>
+        <div class="fg" style="margin-bottom:.5rem"><label>Photo 5</label><input id="photoUrl4" oninput="updatePhotoUrl(4)" placeholder="https://..." aria-describedby="photoUrlStatus4"/><small id="photoUrlStatus4" role="status"></small></div>
+        <div class="fg" style="margin-bottom:.5rem"><label>Photo 6</label><input id="photoUrl5" oninput="updatePhotoUrl(5)" placeholder="https://..." aria-describedby="photoUrlStatus5"/><small id="photoUrlStatus5" role="status"></small></div>
       </div>
     </div>
 
@@ -396,9 +396,10 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
 
   <!-- PREVIEW PANEL -->
   <div class="preview-panel">
+    <button type="button" id="sc-back-to-edit" hidden onclick="window.scReturnToEdit()" style="position:absolute;top:8px;left:8px;z-index:6;background:#173b61;color:white;border:0;border-radius:7px;padding:10px 14px;font-weight:700;cursor:pointer">← Back to Edit</button>
     <div class="preview-label" id="previewLabel">Published Website Preview — changes appear after saving</div>
     <div id="sc-template-stage" class="sc-template-stage" hidden aria-label="Selected layout preview"></div>
-    <iframe id="previewFrame" class="preview-frame" src="about:blank"></iframe>
+    <iframe id="previewFrame" class="preview-frame" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" src="about:blank"></iframe>
     <div class="preview-toolbar">
       <button class="pt-btn on" onclick="setPreviewPage('/',this)">Home</button>
       <button class="pt-btn" onclick="setPreviewPage('/services',this)">Services</button>
@@ -507,7 +508,7 @@ function populateFields() {
   projectPhotos = Array.isArray(d.projectPhotos) ? d.projectPhotos.filter(x=>typeof x==='string'&&!x.startsWith('data:')) : [];
   (d.projectPhotoUrls||[]).forEach((url,i) => {
     const inp = document.getElementById('photoUrl'+i);
-    if (inp) inp.value = url;
+    if (inp && isValidMediaUrl(url)) { inp.value = url; if(!projectPhotos.includes(url)) projectPhotos.push(url); }
   });
   renderServices();
   mediaLibrary = Array.isArray(d.mediaLibrary) ? d.mediaLibrary.filter(isValidMediaUrl) : [];
@@ -521,10 +522,10 @@ function renderServices() {
   const svcs = userData.services || [];
   const list=document.getElementById('svcList');list.replaceChildren();
   svcs.forEach((name,i)=>{
-    const row=document.createElement('div');row.className='svc-row';
-    const label=document.createElement('input');label.className='svc-row-name';label.value=String(name);label.setAttribute('aria-label','Service '+(i+1));label.addEventListener('change',()=>{const val=label.value.trim();if(!val){label.value=name;return;}userData.services[i]=val;renderServices();scheduleSave();});row.append(label);
+    const row=document.createElement('div');row.className='svc-row';row.id='sc-service-row-'+i;row.style.flexWrap='wrap';
+    const label=document.createElement('input');label.className='svc-row-name';label.style.minWidth='0';label.id='sc-service-name-'+i;label.value=String(name);label.setAttribute('aria-label','Service '+(i+1));label.addEventListener('change',()=>{const val=label.value.trim();if(!val){label.value=name;return;}userData.services[i]=val;renderServices();scheduleSave();});row.append(label);
     for(const [text,delta] of [['↑',-1],['↓',1]]){const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-label','Move service '+(delta<0?'up':'down'));b.disabled=i+delta<0||i+delta>=svcs.length;b.onclick=()=>{[svcs[i],svcs[i+delta]]=[svcs[i+delta],svcs[i]];renderServices();scheduleSave();};row.append(b);}
-    const del=document.createElement('button');del.type='button';del.className='svc-row-del';del.textContent='✕';del.setAttribute('aria-label','Remove '+name);del.onclick=()=>removeService(i);row.append(del);list.append(row);
+    const del=document.createElement('button');del.type='button';del.className='svc-row-del';del.textContent='✕';del.setAttribute('aria-label','Remove '+name);del.onclick=()=>removeService(i);row.append(del);const close=document.createElement('button');close.type='button';close.textContent='Done / Close';close.hidden=true;close.onclick=()=>{row.style.outline='';close.hidden=true;label.blur();};row.append(close);row.addEventListener('focusin',()=>{list.querySelectorAll('.svc-row').forEach(r=>{r.style.outline='';r.querySelector('button[data-service-close]').hidden=true});row.style.outline='2px solid #3174ff';close.hidden=false;});close.dataset.serviceClose='true';list.append(row);
   });
   window.scEditorServices=[...svcs];
   window.dispatchEvent(new CustomEvent('sc-editor-local-preview'));
@@ -553,7 +554,7 @@ function renderPhotoGrid() {
     const url = projectPhotos[i] || '';
     return `<div class="photo-slot" id="photoSlot${i}" draggable="${!!url}" ondragstart="scPhotoDrag(event,${i})" ondragover="if(event.dataTransfer.types.includes('application/x-sc-photo'))event.preventDefault()" ondrop="scPhotoDrop(event,${i})">
       <input type="file" accept="image/*" onchange="uploadPhoto(${i},this)"/>
-      ${url ? `<img src="${url}" alt="Project ${i+1}"/>
+      ${url ? `<img referrerpolicy="no-referrer" src="${String(url).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}" alt="Project ${i+1}"/>
         <button class="photo-del" onclick="removePhoto(${i},event)" aria-label="Remove photo">✕</button><div style="position:absolute;bottom:4px;left:4px;z-index:3;display:flex;gap:4px"><button type="button" onclick="scMovePhoto(${i},-1,event)" aria-label="Move photo earlier">←</button><button type="button" onclick="scMovePhoto(${i},1,event)" aria-label="Move photo later">→</button></div>` :
         `<div class="photo-slot-add">📷</div>`}
     </div>`;
@@ -591,14 +592,38 @@ window.uploadPhoto = async (i, input) => {
 };
 window.removePhoto = (i, e) => {
   e.preventDefault(); e.stopPropagation();
+  const removed=projectPhotos[i];
+  for(let n=0;n<6;n++){const field=document.getElementById('photoUrl'+n);if(field?.value.trim()===removed){field.value='';document.getElementById('photoUrlStatus'+n).textContent='';}}
   projectPhotos[i]='';
   renderPhotoGrid();
   updatePreview();
   scheduleSave();
 };
+const photoUrlTimers = [];
 window.updatePhotoUrl = i => {
-  const url = document.getElementById('photoUrl'+i)?.value.trim();
-  if (url && /^https:\/\//i.test(url)) { projectPhotos[i] = url; renderPhotoGrid(); updatePreview(); scheduleSave(); }
+  const input = document.getElementById('photoUrl'+i);
+  const status = document.getElementById('photoUrlStatus'+i);
+  const url = input.value.trim();
+  clearTimeout(photoUrlTimers[i]);
+  if (!url) { status.textContent='Link cleared. Use Remove photo in the gallery to delete an existing image.'; return; }
+  if (!isValidMediaUrl(url)) { status.textContent='Enter a valid HTTPS image link.'; return; }
+  status.textContent='Checking image…';
+  photoUrlTimers[i]=setTimeout(()=>{
+    const image=new Image();
+    image.referrerPolicy='no-referrer';
+    image.onload=()=>{
+      if(input.value.trim()!==url)return;
+      if(!projectPhotos.includes(url)){
+        if(projectPhotos.filter(Boolean).length>=50){status.textContent='Gallery is full (50 photos).';return;}
+        const slot=projectPhotos.findIndex(x=>!x);
+        if(slot<0)projectPhotos.push(url);else projectPhotos[slot]=url;
+      }
+      status.textContent='Image loaded ✓';
+      rememberMedia(url);renderPhotoGrid();updatePreview();scheduleSave();
+    };
+    image.onerror=()=>{if(input.value.trim()===url)status.textContent='Could not load image. Copy the direct public image link or upload the photo instead.';};
+    image.src=url;
+  },250);
 };
 
 function isValidMediaUrl(url){
@@ -994,7 +1019,7 @@ window.saveChanges = async () => {
     mediaLibrary:    [...new Set(mediaLibrary.filter(isValidMediaUrl))].slice(0,100),
     heroSlides:      heroSlides.filter(x=>typeof x==='string'&&x.startsWith('https://')),
     projectPhotos:   projectPhotos.filter(x=>typeof x==='string'&&/^https:\/\//i.test(x)),
-    projectPhotoUrls:[...Array(6)].map((_,i)=>document.getElementById('photoUrl'+i)?.value.trim()||'').filter(Boolean),
+    projectPhotoUrls:[...Array(6)].map((_,i)=>document.getElementById('photoUrl'+i)?.value.trim()||'').filter(url=>projectPhotos.includes(url)),
     updatedAt:       serverTimestamp(),
   };
   if (selectedLogo && new Blob([selectedLogo]).size < 200000) updates.logoSvg = selectedLogo;
@@ -1082,7 +1107,7 @@ window.addEventListener('sc-builder-edit',event=>{
  const section=event.detail?.section||'content';
  const tab=document.querySelector('.tab-bar .tab[onclick*="'+section+'"]');
  if(tab)showTab(section,tab);
- const input=target&&document.getElementById(target);
+ const input=(Number.isInteger(event.detail?.serviceIndex)?document.getElementById('sc-service-name-'+event.detail.serviceIndex):null)||(target&&document.getElementById(target));
  if(input){input.scrollIntoView({behavior:'smooth',block:'center'});if(input.getClientRects().length&&input.type!=='file')input.focus({preventScroll:true});}
  document.getElementById('sc-builder-help').textContent='Editing '+(event.detail?.label||'website section')+'. Make your change, then click Save Website.';
 });
