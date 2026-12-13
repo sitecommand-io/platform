@@ -43,7 +43,7 @@ function activate(){active=true;document.querySelector('.preview-panel')?.classL
 function deactivate(){if(!liveSiteUrl){active=true;preview();$('sc-template-status').textContent='No published website yet. Showing your editable draft preview.';return}active=false;document.querySelector('.preview-panel')?.classList.remove('sc-template-preview-active');$('sc-template-stage').hidden=true;$('previewFrame').hidden=false;$('previewLabel').textContent=liveSiteUrl?'Live Preview':'Live Preview — no published website linked';if(!liveSiteUrl)$('sc-template-status').textContent='No published website address is configured yet. You can still preview the seven sample layouts.';}
 function boot(){window.scBuilderAlwaysPreview=false;
 function setPreviewMode(editing){
- studioMode=editing;
+ studioMode=editing;window.scEditorPane?.(editing?'settings':'preview');
  if(editing||!liveSiteUrl)activate();else deactivate();
  const btn=$('sc-preview-mode');btn.setAttribute('aria-pressed',String(editing));btn.textContent=editing?'Preview Website':'Back to Edit';
  $('sc-back-to-edit').hidden=editing;

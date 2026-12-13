@@ -4,7 +4,17 @@ export const money=x=>new Intl.NumberFormat('en-US',{style:'currency',currency:'
 export const sectionTypes=['hero','text','image','slideshow','video','services','products','collection','promotion','reviews','contact','booking','footer'];
 export const blockTypes=['heading','text','image','button'];
 export function section(type='text'){return {id:uid(),type,title:type[0].toUpperCase()+type.slice(1),body:'',image:'',video:'',slides:[],blocks:[],hidden:false,background:'#ffffff',collection:''}}
-export function createSite(name='My business',type='other'){return {name,type,logo:'',theme:{color:'#172e48',background:'#ffffff',button:'#176b65',font:'Arial'},pages:[{id:uid(),title:'Home',slug:'home',nav:true,sections:[{...section('hero'),title:name,body:'Welcome to our website'},section(['online-store','retail','dropshipping','digital-products'].includes(type)?'products':'services'),section('contact')]}],products:[],coupons:[],shipping:0,tax:0}}
+export function createSite(name='My business',type='other'){
+ const shop=['online-store','retail','dropshipping','digital-products'].includes(type), restaurant=type==='restaurant';
+ const themes={construction:['#24352d','#f7f5ef','#526b52'],restaurant:['#30271f','#fff8ed','#b25130'],'beauty-wellness':['#43362f','#fbf2ef','#986854'],'real-estate':['#233c45','#f3f5f3','#27586a'],'professional-services':['#223a52','#f4f6f9','#346b8c']};
+ const [color,background,button]=themes[type]||['#172e48','#f7f8fa','#176b65'];
+ const hero={...section('hero'),title:name,body:shop?'Explore our collection':restaurant?'Discover our menu':'Discover what we can do for you',background,headingSize:'large',spacing:'spacious'};
+ const offer={...section(shop||restaurant?'products':'services'),title:restaurant?'Our menu':shop?'Featured products':type==='real-estate'?'Featured properties':'Our services',body:'',background:'#ffffff'};
+ const about={...section('text'),title:'About us',body:'',background};
+ const contact={...section('contact'),title:restaurant?'Visit us':'Get in touch',body:'',background:'#ffffff'};
+ const sections=[hero,offer,about,contact];if(['beauty-wellness','professional-services'].includes(type))sections.splice(3,0,{...section('booking'),title:'Request an appointment',body:''});
+ return {name,type,logo:'',theme:{color,background,button,font:'Arial'},pages:[{id:uid(),title:'Home',slug:'home',nav:true,sections}],products:[],coupons:[],shipping:0,tax:0};
+}
 export function move(list,from,to){if(from<0||to<0||from>=list.length||to>=list.length)return;list.splice(to,0,list.splice(from,1)[0])}
 export function duplicate(s){const copy=clone(s);copy.id=uid();copy.blocks=copy.blocks.map(b=>({...b,id:uid()}));return copy}
 export const safeUrl=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch{return ''}};

@@ -183,9 +183,9 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
 @media(prefers-reduced-motion:reduce){#platform .dash-card{transition:none}#platform .dash-card:hover{transform:none}}
 </style>
 <link rel="stylesheet" href="sitecommand-3d.css?v=20261119" />
-<link rel="stylesheet" href="sitecommand-navy.css?v=3"><script defer src="sitecommand-workspace.js?v=5"></script>
+<link rel="stylesheet" href="sitecommand-navy.css?v=3"><script defer src="sitecommand-workspace.js?v=6"></script>
 <link rel="stylesheet" href="sitecommand-finance.css?v=4"><script defer src="sitecommand-finance.js?v=18"></script><script defer src="sitecommand-receipts.js?v=2"></script>
-<link rel="manifest" href="/sitecommand.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="SiteCommand"><link rel="apple-touch-icon" href="/sitecommand-icon.svg"><link rel="stylesheet" href="business-onboarding.css?v=1"></head>
+<link rel="manifest" href="/sitecommand.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="SiteCommand"><link rel="apple-touch-icon" href="/sitecommand-icon.svg"><link rel="stylesheet" href="business-onboarding.css?v=2"></head>
 <body>
 
 
@@ -231,7 +231,7 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
     <details class="sc-tool-menu"><summary>▤ Operations</summary><div class="sc-tool-items">
       <a href="permits.html">🏛 Permits</a><a href="real-estate.html">🏡 Real Estate</a><a href="investment-center.html">Property Investment Center</a><a href="deal-finder.html">📈 Deal Finder</a>
     </div></details>
-    <a class="sc-tool-direct" href="siteeditor.html">✏️ Website Editor</a><a class="sc-tool-direct" href="universal-studio.html">🛍️ Studio &amp; Commerce</a><a class="sc-tool-direct" href="business-hub.html">📊 Business Command Center</a><a class="sc-tool-direct" href="subscription.html">💳 Plans &amp; subscriptions</a><button type="button" class="sc-tool-direct" id="sc-tools-signout" onclick="doLogout()" aria-label="Sign out of SiteCommand">↪ Sign Out</button>
+    <a class="sc-tool-direct" href="launch.html">Get started</a><a class="sc-tool-direct" id="sc-main-editor-link" href="siteeditor.html">Website Editor</a><a class="sc-tool-direct" href="universal-studio.html">🛍️ Studio &amp; Commerce</a><a class="sc-tool-direct" href="business-hub.html">📊 Business Command Center</a><a class="sc-tool-direct" href="subscription.html">💳 Plans &amp; subscriptions</a><button type="button" class="sc-tool-direct" id="sc-tools-signout" onclick="doLogout()" aria-label="Sign out of SiteCommand">↪ Sign Out</button>
   </nav>
 
       <div class="p-company" id="headerCompany"></div>
@@ -258,12 +258,12 @@ min-height:100vh;font-family:'DM Sans',system-ui,sans-serif}
       </div>
 
       <section class="sc-business-summary" id="sc-business-home" aria-live="polite">
-        <div class="sc-business-stage">Your business workspace</div>
+        <div class="sc-business-stage">Your next steps</div>
         <h3 id="sc-business-title">Loading business profile…</h3>
         <p id="sc-business-description"></p><p id="sc-business-template"></p>
-        <div class="sc-business-actions"><button type="button" class="primary" onclick="showSection('settings',null);document.getElementById('sc-business-settings').scrollIntoView()">Manage business type</button><a href="ai-assistant.html">Open AI workspace</a><a href="marketing.html">Marketing tools</a></div>
-        <h3 style="margin-top:16px">Getting started</h3><ul id="sc-business-checklist"></ul>
-        <h3>Recommended next steps</h3><ul id="sc-business-recommendations"></ul><p id="sc-business-limits"></p>
+        <div class="sc-business-actions"><a class="primary" href="launch.html">Continue business setup →</a><a id="sc-home-editor" href="siteeditor.html">Edit my website</a><button type="button" onclick="showSection('settings',null);document.getElementById('sc-business-settings').scrollIntoView()">Manage business type</button><a href="ai-assistant.html">Open AI workspace</a><a href="marketing.html">Marketing tools</a></div>
+        <h3 style="margin-top:16px">Profile status</h3><ul id="sc-business-checklist"></ul>
+        <details><summary>Business-specific suggestions</summary><ul id="sc-business-recommendations"></ul></details><p id="sc-business-limits"></p>
       </section>
       <!-- Business performance overview (user-entered figures only) -->
 <div class="sc-finance-kpis" aria-label="Business finance summary">
@@ -835,13 +835,16 @@ function renderBusinessWorkspace(d) {
  el('sc-business-template').textContent='Recommended design: '+t.template+' · Focus: '+t.focus;
  document.querySelectorAll('[data-sc-construction]').forEach(node=>node.hidden=!construction);
  const ready=!!d.slug;
- el('sc-website-description').textContent=ready?'Review your existing website and make changes.':'Your industry-specific website is planned for Phase 2. Your business profile is ready.';
- el('sc-website-actions').hidden=!ready;
- el('sc-website-card').style.display=ready||construction?'':'none';
+ const editor=construction?'siteeditor.html':'universal-studio.html?tab=Editor';
+ el('sc-main-editor-link').href=editor;el('sc-home-editor').href=editor;
+ el('sc-website-description').textContent=construction&&ready?'Review your existing website and make changes.':'Build your website draft with pages, photos and brand settings.';
+ el('sc-website-card').onclick=()=>location.href=editor;
+ el('sc-website-actions').hidden=!construction||!ready;
+ el('sc-website-card').style.display='';
  const list=(id,values)=>{const root=el(id);root.replaceChildren();for(const v of values){const li=document.createElement('li');li.textContent=v;root.append(li);}};
  list('sc-business-checklist',setupSteps(d).map(x=>(x.done?'✓ ':'○ ')+x.label));
  list('sc-business-recommendations',t.steps);
- el('sc-business-limits').textContent=construction?'Your existing construction tools remain available.':'Phase 1: your personalized business profile and core tools are available now. '+t.focus+' and industry-specific storefront features will arrive in later phases.';
+ el('sc-business-limits').textContent=construction?'Your existing construction tools remain available.':'Your website draft and core tools are ready to explore. Live payments, provider connections and public launch still require configuration.';
  let selected=t.id;
  mountBusinessPicker(el('sc-settings-business-picker'),{value:t.id,name:'settings-business-type',onChange:id=>{selected=id;el('sc-business-settings-status').textContent='Ready to save '+businessType(id).label+'.';}});
  el('sc-save-business-type').onclick=async()=>{
@@ -856,6 +859,7 @@ function renderBusinessWorkspace(d) {
   }catch(error){status.textContent='Unable to save: '+error.message;}finally{btn.disabled=false;}
  };
  window.dispatchEvent(new CustomEvent('sc-business-type',{detail:{type:t.id}}));
+ const section=location.hash.slice(1);if(['settings','domain','aisetup','links','dashboard'].includes(section)&&!window.scInitialSectionOpened){window.scInitialSectionOpened=true;window.showSection?.(section,null);}
  document.body.dataset.businessType=t.id;
  document.body.dataset.websitePending=String(!construction&&!d.slug);
 }
