@@ -2,10 +2,10 @@
 (function(){
 'use strict';
 const pages=[
-['platform.html','Dashboard','◈'],['platform.html#dashboard','Business Overview','◈'],['platform.html#finance','Finances','▥'],['platform.html#links','My Links','↗'],['platform.html#aisetup','AI Setup','✧'],['platform.html#domain','Domain','◎'],['platform.html#settings','Settings','⚙'],['email-ai.html','Email AI','✉'],['lead-finder.html','Lead Finder','⌕'],['social-media.html','Social Media','▦'],['marketing.html','Marketing & SEO','↗'],['permits.html','Permits','▤'],['video-gen.html','Video Studio','▶'],['youtube-studio.html','YouTube Studio','▷'],['real-estate.html','Real Estate','⌂'],['deal-finder.html','Deal Finder','◇'],['ai-assistant.html','AI Assistant','✧'],['siteeditor.html','Website Editor','▣'],['client-portal.html','Client Portal','♧'],['admin.html','Administration','⚙']];
+['platform.html','Dashboard','◈'],['launch.html','Get started','→'],['platform.html#dashboard','Business Overview','◈'],['platform.html#finance','Finances','▥'],['platform.html#links','My Links','↗'],['platform.html#aisetup','AI Setup','✧'],['platform.html#domain','Domain','◎'],['platform.html#settings','Settings','⚙'],['email-ai.html','Email AI','✉'],['lead-finder.html','Lead Finder','⌕'],['social-media.html','Social Media','▦'],['marketing.html','Marketing & SEO','↗'],['permits.html','Permits','▤'],['video-gen.html','Video Studio','▶'],['youtube-studio.html','YouTube Studio','▷'],['real-estate.html','Real Estate','⌂'],['deal-finder.html','Deal Finder','◇'],['ai-assistant.html','AI Assistant','✧'],['siteeditor.html','Website Editor','▣'],['universal-studio.html','Website & store studio','▤'],['client-portal.html','Client Portal','♧'],['admin.html','Administration','⚙']];
 const filename=location.pathname.split('/').pop()||'platform.html';
 const selected=pages.find(p=>p[0]===filename);
-if(!selected)return;
+if(!selected||['launch.html','universal-studio.html'].includes(filename))return;
 function init(){
 const auth=document.getElementById(filename==='platform.html'?'authWrap':filename==='client-portal.html'?'authScreen':'__no_auth__');
 if(auth && getComputedStyle(auth).display!=='none'){document.body.classList.add('sc-auth-navy');return;}
@@ -43,3 +43,4 @@ document.addEventListener('click',e=>{if(document.body.classList.contains('sc-me
 function boot(){init();if(filename==='platform.html'||filename==='client-portal.html'){const auth=document.getElementById(filename==='platform.html'?'authWrap':'authScreen');if(auth){const observer=new MutationObserver(()=>{if(getComputedStyle(auth).display==='none'){document.body.classList.remove('sc-auth-navy');init()}else{document.body.classList.remove('sc-workspace');document.body.classList.add('sc-auth-navy');document.querySelector('.sc-sidebar')?.remove();document.querySelector('.sc-workspace-top')?.remove();document.querySelector('.sc-mobile-backdrop')?.remove()}});observer.observe(auth,{attributes:true,attributeFilter:['style','class']})}}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
+

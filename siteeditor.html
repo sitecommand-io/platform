@@ -148,7 +148,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
 </style>
 <link rel="stylesheet" href="sitecommand-3d.css?v=20261119" />
 <link rel="stylesheet" href="sitecommand-navy.css?v=3"><script defer src="sitecommand-workspace.js?v=2"></script>
-<link rel="stylesheet" href="sitecommand-templates.css?v=20261120-luxury"><script defer src="sitecommand-templates.js?v=20261207-studio"></script>
+<link rel="stylesheet" href="sitecommand-templates.css?v=20261120-luxury"><script defer src="sitecommand-templates.js?v=20261213"></script>
 <style>
 /* Visual builder: preview-first workspace */
 .sc-builder-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;background:#f4f7fc;border-bottom:1px solid #dbe3f0}
@@ -164,7 +164,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
 @media(min-width:900px){.layout.sc-builder-layout{display:grid;grid-template-columns:minmax(290px,360px) minmax(0,1fr)}.layout.sc-builder-layout .preview-panel{min-width:0}}
  .sc-inline-mobile .sc-template-site{max-width:390px;margin:auto}.sc-inline-mobile .ts-links{display:none}.sc-inline-mobile .ts-services{grid-template-columns:1fr!important}.sc-inline-mobile .ts-hero{min-height:400px!important}.sc-inline-mobile .sc-arch-stats{grid-template-columns:1fr!important}
 </style>
-<style>.sc-account-actions{display:flex;gap:9px;align-items:center;margin-left:auto;font-size:12px}.sc-account-actions a,.sc-account-actions button{padding:8px 12px;background:#1d2939;border:1px solid #4d6382;color:#fff;border-radius:7px;cursor:pointer;text-decoration:none}.sc-account-actions [hidden]{display:none!important}@media(max-width:800px){.sc-account-actions{margin-left:auto}.sc-account-actions #sc-account-label{display:none}}</style><style>.sc-drop-zone{display:block;border:2px dashed #8da5c7;border-radius:12px;padding:18px;text-align:center;cursor:pointer;margin:10px 0;overflow-wrap:anywhere}.sc-drop-zone.sc-drag,.photo-slot.sc-drag{outline:3px solid #386aff;background:#e9f0ff;color:#234578}</style><link rel="stylesheet" href="sitecommand-editor-studio.css?v=20261207"></head>
+<style>.sc-account-actions{display:flex;gap:9px;align-items:center;margin-left:auto;font-size:12px}.sc-account-actions a,.sc-account-actions button{padding:8px 12px;background:#1d2939;border:1px solid #4d6382;color:#fff;border-radius:7px;cursor:pointer;text-decoration:none}.sc-account-actions [hidden]{display:none!important}@media(max-width:800px){.sc-account-actions{margin-left:auto}.sc-account-actions #sc-account-label{display:none}}</style><style>.sc-drop-zone{display:block;border:2px dashed #8da5c7;border-radius:12px;padding:18px;text-align:center;cursor:pointer;margin:10px 0;overflow-wrap:anywhere}.sc-drop-zone.sc-drag,.photo-slot.sc-drag{outline:3px solid #386aff;background:#e9f0ff;color:#234578}</style><link rel="stylesheet" href="sitecommand-editor-studio.css?v=20261213"></head>
 <body>
 <header class="sc-bar">
   <a href="platform.html" class="sc-logo"><span>Site</span>Command</a>
@@ -213,7 +213,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
 </div>
 
 <div class="sc-builder-top">
- <div><strong>Visual Website Builder</strong><div><small>Click your website preview to edit text, photos or design</small></div></div>
+ <div><strong>Website editor</strong><div><small>Choose a section, customize it, and preview your website.</small></div></div><a class="sc-setup-link" href="launch.html">Setup guide</a>
  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
  <button type="button" id="sc-builder-desktop" aria-pressed="true" onclick="setBuilderDevice('desktop')">Desktop</button>
  <button type="button" id="sc-builder-tablet" aria-pressed="false" onclick="setBuilderDevice('tablet')">Tablet</button>
@@ -222,7 +222,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
  </div>
  </div>
  <div class="sc-builder-help" role="status" id="sc-builder-help">Select a heading or section in the preview to edit it. Your changes are saved to your account.</div>
- <div class="layout sc-builder-layout">
+ <div class="sc-editor-mobile-nav" aria-label="Editor view"><button type="button" onclick="scEditorPane('preview')">Website preview</button><button type="button" onclick="scEditorPane('settings')">Edit sections</button></div><div class="layout sc-builder-layout" data-pane="preview">
 
   <!-- EDITOR PANEL -->
   <div class="editor-panel">
@@ -232,7 +232,7 @@ body{font-family:"DM Sans",system-ui,sans-serif;background:var(--sc-black);color
       <span id="saveMsg" role="status" aria-live="polite" style="font-size:.78rem;color:var(--green);overflow-wrap:anywhere">Ready to save</span>
     </div>
     <div class="sc-studio-tree">
-      <h2>Homepage sections</h2><p>Choose a section to edit. Drag the handle to reorder, or use the arrows.</p>
+      <div class="sc-tree-heading"><h2>Homepage sections</h2><button type="button" id="sc-clear-selection" onclick="scCloseEditorSelection()">Close selection</button></div><p>Choose a section to edit. Drag the handle to reorder, or use the arrows.</p>
       <button class="sc-studio-link" type="button" data-studio-section="header" onclick="scOpenStudioSection('header','logo','')">▤ Header &amp; logo</button>
       <div id="sc-section-list"></div>
       <button class="sc-studio-link" type="button" data-studio-section="gallery" onclick="scOpenStudioSection('gallery','photos','sc-project-files')">▧ Project gallery</button>
@@ -1102,7 +1102,10 @@ window.setBuilderDevice=device=>{
  document.getElementById('sc-builder-tablet').setAttribute('aria-pressed',String(device==='tablet'));
  document.getElementById('sc-builder-mobile').setAttribute('aria-pressed',String(device==='mobile'));
 };
+window.scEditorPane=pane=>{document.querySelector('.sc-builder-layout').dataset.pane=pane};
+window.scCloseEditorSelection=()=>{window.scSelectedStudioSection=null;document.querySelectorAll('#sc-template-stage .sc-selected').forEach(x=>x.classList.remove('sc-selected'));document.getElementById('sc-builder-help').textContent='Select any section to edit.';window.scEditorPane('preview');};
 window.addEventListener('sc-builder-edit',event=>{
+ window.scEditorPane('settings');
  const target=event.detail?.field;
  const section=event.detail?.section||'content';
  const tab=document.querySelector('.tab-bar .tab[onclick*="'+section+'"]');

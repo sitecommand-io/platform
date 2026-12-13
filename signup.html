@@ -143,7 +143,7 @@ a{text-decoration:none;color:inherit}
 </style>
 <link rel="stylesheet" href="sitecommand-3d.css?v=20261119" />
 <link rel="stylesheet" href="sitecommand-navy.css?v=3"><script>document.addEventListener("DOMContentLoaded",()=>document.body.classList.add("sc-public-navy"))</script>
-<link rel="stylesheet" href="business-onboarding.css?v=1"></head>
+<link rel="stylesheet" href="business-onboarding.css?v=2"></head>
 <body>
 
 <div class="hdr">
@@ -151,7 +151,7 @@ a{text-decoration:none;color:inherit}
 </div>
 
 <div class="wrap">
-  <div class="steps-bar">
+  <div id="sc-step-caption" class="sc-step-caption" role="status">Step 1 of 4 · Business type</div><div class="steps-bar">
     <div class="sdot active" id="d0"></div><div class="sdot" id="d1"></div>
     <div class="sdot" id="d2"></div>
     <div class="sdot" id="d3"></div>
@@ -159,7 +159,7 @@ a{text-decoration:none;color:inherit}
 
   <div class="panel show" id="p0">
     <div class="panel-title">What type of business are you building?</div>
-    <div class="panel-sub">Choose your business type to personalize your SiteCommand workspace.</div>
+    <div class="panel-sub">Choose the closest match. We’ll show the setup tasks and tools that fit your business. You can change this later.</div>
     <div id="sc-signup-business-picker"></div>
     <div id="sc-signup-selection" class="sc-business-summary" hidden></div>
     <div id="e0" class="err" role="alert"></div>
@@ -239,7 +239,7 @@ a{text-decoration:none;color:inherit}
   <!-- STEP 3 -->
   <div class="panel" id="p3">
     <div class="panel-title">Choose Your Plan</div>
-    <div class="panel-sub" id="sc-plan-copy">Start free for 14 days. No charge until your trial ends.</div><p id="sc-plan-limit" class="sc-business-summary" hidden>Phase 1 includes your business profile and personalized dashboard. Store checkout, bookings, supplier connections and industry templates are planned for later phases and are not available yet.</p>
+    <div class="panel-sub" id="sc-plan-copy">Start free for 14 days. Choose a plan preference. Live subscription billing is not yet connected.</div><p id="sc-plan-limit" class="sc-business-summary" hidden>Your workspace includes a website draft and business tools. Live payments, automated bookings, supplier fulfillment and marketplace connections require separate configuration.</p>
     <div class="plan-list">
       <div class="plan-row" id="pl-starter" onclick="pickPlan('starter')">
         <div class="plan-left"><div class="plan-radio"></div><div><div class="plan-name">Starter</div><div class="plan-desc">Website · Portal · Crew App</div></div></div>
@@ -256,12 +256,12 @@ a{text-decoration:none;color:inherit}
     </div>
     <label class="tc-row">
       <input type="checkbox" id="tc"/>
-      I agree to the <a href="terms.html" target="_blank">Terms of Service</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>. I will not be charged until day 15.
+      I agree to the <a href="terms.html" target="_blank">Terms of Service</a> and <a href="privacy.html" target="_blank">Privacy Policy</a>. Live subscription billing is not connected.
     </label>
     <div class="err" id="e3"></div>
     <button class="btn-main" id="submitBtn" onclick="doSignup()">🚀 Create My Account — Free</button>
     <button class="btn-back" onclick="goTo(2)">← Back</button>
-    <p style="font-size:.74rem;color:var(--mid);text-align:center;margin-top:.75rem">No credit card · Cancel anytime · Ready in seconds</p>
+    <p style="font-size:.74rem;color:var(--mid);text-align:center;margin-top:.75rem">No credit card required · Setup guide included</p>
   </div>
 </div>
 
@@ -333,6 +333,7 @@ window.goTo = function(n) {
     dot.className = 'sdot' + (i<n?' done':i===n?' active':'');
   });
   currentStep = n;
+  document.getElementById("sc-step-caption").textContent="Step "+(n+1)+" of 4 · "+["Business type","Your account","Business details","Plan & review"][n];
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 
@@ -510,7 +511,7 @@ function wait(ms) {
 }
 
 function showLinks(slug, plan, type) {
-  const links=[{icon:'◈',label:'Your personalized dashboard',url:'platform.html'},{icon:'✧',label:'AI workspace',url:'ai-assistant.html'}];
+  const links=[{icon:'→',label:'Start your personalized setup checklist',url:'launch.html'},{icon:'◈',label:'Your personalized dashboard',url:'platform.html'},{icon:'✧',label:'AI workspace',url:'ai-assistant.html'}];
   if(isConstruction(type)&&slug)links.push({icon:'🌐',label:'Review your website address',url:'https://'+slug+'.sitecommand.net'});
   const lo=document.getElementById('linksOut');lo.replaceChildren();
   for(const item of links){const link=document.createElement('a');link.href=item.url;link.className='link-out-item';link.textContent=item.icon+' '+item.label+' →';lo.append(link);}
@@ -519,7 +520,7 @@ function showLinks(slug, plan, type) {
 }
 
 window.goDashboard = function() {
-  window.location.href = 'platform.html';
+  window.location.href = 'launch.html';
 };
 
 // ── HELPERS ───────────────────────────────────────────────────
